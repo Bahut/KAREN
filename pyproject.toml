@@ -1,0 +1,26 @@
+[project]
+name = "karen"
+version = "0.1.0"
+description = "KAREN: Knowledge-Aware Responsive Emotional Network. v0.1.0: classical multilabel text emotion classification on GoEmotions."
+readme = "README.md"
+license = "MIT"
+requires-python = ">=3.11"
+dependencies = [
+    "numpy>=1.26",
+    "scipy>=1.11",
+    "scikit-learn>=1.5",
+    "matplotlib>=3.8",
+]
+
+[project.scripts]
+karen = "karen.cli:main"
+
+[dependency-groups]
+dev = ["pytest>=8"]
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

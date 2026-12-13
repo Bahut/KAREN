@@ -1,0 +1,302 @@
+{
+  "integrity": {
+    "rows": {
+      "train": 43410,
+      "dev": 5426,
+      "test": 5427
+    },
+    "duplicate_texts_within": {
+      "train": 183,
+      "dev": 3,
+      "test": 6
+    },
+    "text_overlap_train_dev": 41,
+    "text_overlap_train_test": 32,
+    "text_overlap_dev_test": 10
+  },
+  "labels": [
+    "admiration",
+    "amusement",
+    "anger",
+    "annoyance",
+    "approval",
+    "caring",
+    "confusion",
+    "curiosity",
+    "desire",
+    "disappointment",
+    "disapproval",
+    "disgust",
+    "embarrassment",
+    "excitement",
+    "fear",
+    "gratitude",
+    "grief",
+    "joy",
+    "love",
+    "nervousness",
+    "optimism",
+    "pride",
+    "realization",
+    "relief",
+    "remorse",
+    "sadness",
+    "surprise",
+    "neutral"
+  ],
+  "label_counts_train": {
+    "admiration": 4130,
+    "amusement": 2328,
+    "anger": 1567,
+    "annoyance": 2470,
+    "approval": 2939,
+    "caring": 1087,
+    "confusion": 1368,
+    "curiosity": 2191,
+    "desire": 641,
+    "disappointment": 1269,
+    "disapproval": 2022,
+    "disgust": 793,
+    "embarrassment": 303,
+    "excitement": 853,
+    "fear": 596,
+    "gratitude": 2662,
+    "grief": 77,
+    "joy": 1452,
+    "love": 2086,
+    "nervousness": 164,
+    "optimism": 1581,
+    "pride": 111,
+    "realization": 1110,
+    "relief": 153,
+    "remorse": 545,
+    "sadness": 1326,
+    "surprise": 1060,
+    "neutral": 14219
+  },
+  "label_freq_by_split": {
+    "train": {
+      "admiration": 0.09514,
+      "amusement": 0.05363,
+      "anger": 0.0361,
+      "annoyance": 0.0569,
+      "approval": 0.0677,
+      "caring": 0.02504,
+      "confusion": 0.03151,
+      "curiosity": 0.05047,
+      "desire": 0.01477,
+      "disappointment": 0.02923,
+      "disapproval": 0.04658,
+      "disgust": 0.01827,
+      "embarrassment": 0.00698,
+      "excitement": 0.01965,
+      "fear": 0.01373,
+      "gratitude": 0.06132,
+      "grief": 0.00177,
+      "joy": 0.03345,
+      "love": 0.04805,
+      "nervousness": 0.00378,
+      "optimism": 0.03642,
+      "pride": 0.00256,
+      "realization": 0.02557,
+      "relief": 0.00352,
+      "remorse": 0.01255,
+      "sadness": 0.03055,
+      "surprise": 0.02442,
+      "neutral": 0.32755
+    },
+    "dev": {
+      "admiration": 0.08994,
+      "amusement": 0.05584,
+      "anger": 0.03594,
+      "annoyance": 0.05584,
+      "approval": 0.07317,
+      "caring": 0.0282,
+      "confusion": 0.02801,
+      "curiosity": 0.04571,
+      "desire": 0.01419,
+      "disappointment": 0.03004,
+      "disapproval": 0.05381,
+      "disgust": 0.01788,
+      "embarrassment": 0.00645,
+      "excitement": 0.01769,
+      "fear": 0.01659,
+      "gratitude": 0.06598,
+      "grief": 0.0024,
+      "joy": 0.0317,
+      "love": 0.04644,
+      "nervousness": 0.00387,
+      "optimism": 0.03852,
+      "pride": 0.00276,
+      "realization": 0.02341,
+      "relief": 0.00332,
+      "remorse": 0.01253,
+      "sadness": 0.02635,
+      "surprise": 0.02377,
+      "neutral": 0.32547
+    },
+    "test": {
+      "admiration": 0.09287,
+      "amusement": 0.04865,
+      "anger": 0.03648,
+      "annoyance": 0.05896,
+      "approval": 0.06468,
+      "caring": 0.02488,
+      "confusion": 0.02819,
+      "curiosity": 0.05233,
+      "desire": 0.01529,
+      "disappointment": 0.02782,
+      "disapproval": 0.0492,
+      "disgust": 0.02266,
+      "embarrassment": 0.00682,
+      "excitement": 0.01898,
+      "fear": 0.01437,
+      "gratitude": 0.06486,
+      "grief": 0.00111,
+      "joy": 0.02967,
+      "love": 0.04385,
+      "nervousness": 0.00424,
+      "optimism": 0.03427,
+      "pride": 0.00295,
+      "realization": 0.02672,
+      "relief": 0.00203,
+      "remorse": 0.01032,
+      "sadness": 0.02875,
+      "surprise": 0.02598,
+      "neutral": 0.32928
+    }
+  },
+  "max_abs_label_freq_diff_train_vs_test": 0.00498,
+  "imbalance_ratio_max_over_min": 184.7,
+  "labels_per_example": {
+    "train": {
+      "1": 36308,
+      "2": 6541,
+      "3": 532,
+      "4": 28,
+      "5": 1
+    },
+    "dev": {
+      "1": 4548,
+      "2": 809,
+      "3": 62,
+      "4": 7
+    },
+    "test": {
+      "1": 4590,
+      "2": 774,
+      "3": 61,
+      "4": 2
+    }
+  },
+  "multilabel_fraction": {
+    "train": 0.1636,
+    "dev": 0.1618,
+    "test": 0.1542
+  },
+  "neutral_with_other_label_train": 1396,
+  "tokens_per_text_train": {
+    "p5": 3.0,
+    "p25": 7.0,
+    "p50": 12.0,
+    "p75": 18.0,
+    "p95": 24.0,
+    "p99": 27.0,
+    "max": 33
+  },
+  "chars_per_text_train": {
+    "p5": 16.0,
+    "p25": 38.0,
+    "p50": 65.0,
+    "p75": 96.0,
+    "p95": 131.0,
+    "p99": 151.0,
+    "max": 703
+  },
+  "empty_texts": {
+    "train": 0,
+    "dev": 0,
+    "test": 0
+  },
+  "texts_with_[NAME]_mask_train": 6059,
+  "texts_with_[RELIGION]_mask_train": 92,
+  "texts_with_url_train": 0,
+  "texts_with_emoji_train": 723,
+  "top_cooccurring_pairs_train": [
+    [
+      279,
+      "admiration",
+      "gratitude"
+    ],
+    [
+      269,
+      "anger",
+      "annoyance"
+    ],
+    [
+      246,
+      "admiration",
+      "approval"
+    ],
+    [
+      212,
+      "confusion",
+      "curiosity"
+    ],
+    [
+      202,
+      "approval",
+      "neutral"
+    ],
+    [
+      192,
+      "admiration",
+      "love"
+    ],
+    [
+      178,
+      "annoyance",
+      "disapproval"
+    ],
+    [
+      133,
+      "disappointment",
+      "sadness"
+    ],
+    [
+      132,
+      "annoyance",
+      "neutral"
+    ],
+    [
+      126,
+      "admiration",
+      "joy"
+    ],
+    [
+      118,
+      "curiosity",
+      "neutral"
+    ],
+    [
+      110,
+      "annoyance",
+      "disappointment"
+    ],
+    [
+      109,
+      "disapproval",
+      "neutral"
+    ],
+    [
+      106,
+      "admiration",
+      "optimism"
+    ],
+    [
+      100,
+      "approval",
+      "optimism"
+    ]
+  ]
+}

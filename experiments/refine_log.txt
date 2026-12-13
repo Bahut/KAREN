@@ -1,0 +1,53 @@
+extended word12_char25  max=20000  dummy  {}                           fit=   2.6s best-dev-macro_f1=0.0755
+extended word12_char25  max=20000  nb     {"alpha": 0.1}               fit=   1.4s best-dev-macro_f1=0.4201
+extended word12_char25  max=20000  logreg {"C": 0.25}                  fit=  19.1s best-dev-macro_f1=0.5092
+extended word12_char25  max=20000  logreg {"C": 0.5}                   fit=  20.6s best-dev-macro_f1=0.5200
+extended word12_char25  max=20000  logreg {"C": 1.0}                   fit=  24.8s best-dev-macro_f1=0.5280
+extended word12_char25  max=20000  svm    {"C": 0.01}                  fit=  16.5s best-dev-macro_f1=0.5179
+extended word12_char25  max=20000  svm    {"C": 0.02}                  fit=  19.8s best-dev-macro_f1=0.5246
+extended word12_char25  max=20000  svm    {"C": 0.05}                  fit=  21.7s best-dev-macro_f1=0.5285
+extended word12_char25  max=0      dummy  {}                           fit=   0.3s best-dev-macro_f1=0.0755
+extended word12_char25  max=0      nb     {"alpha": 0.1}               fit=   1.3s best-dev-macro_f1=0.3357
+extended word12_char25  max=0      logreg {"C": 0.25}                  fit=  24.2s best-dev-macro_f1=0.5096
+extended word12_char25  max=0      logreg {"C": 0.5}                   fit=  27.2s best-dev-macro_f1=0.5163
+extended word12_char25  max=0      logreg {"C": 1.0}                   fit=  31.2s best-dev-macro_f1=0.5253
+extended word12_char25  max=0      svm    {"C": 0.01}                  fit=   8.3s best-dev-macro_f1=0.5172
+extended word12_char25  max=0      svm    {"C": 0.02}                  fit=   8.0s best-dev-macro_f1=0.5256
+extended word12_char25  max=0      svm    {"C": 0.05}                  fit=   7.7s best-dev-macro_f1=0.5308
+{
+  "selection_metric": "macro_f1",
+  "selected": "svm",
+  "total_train_s": 275.6,
+  "n_configs": 32,
+  "peak_rss_mb": {
+    "self": 584.9375,
+    "children": 0.0
+  }
+}
+dummy   dev macro_f1=0.0755 micro_f1=0.0806 -> models/refine/dummy.joblib
+nb      dev macro_f1=0.4201 micro_f1=0.5030 -> models/refine/nb.joblib
+logreg  dev macro_f1=0.5280 micro_f1=0.5729 -> models/refine/logreg.joblib
+svm     dev macro_f1=0.5308 micro_f1=0.5799 -> models/refine/svm.joblib
+	Command being timed: "uv run karen train --config configs/refine.toml"
+	User time (seconds): 3180.39
+	System time (seconds): 68.51
+	Percent of CPU this job got: 1121%
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 4:49.78
+	Average shared text size (kbytes): 0
+	Average unshared data size (kbytes): 0
+	Average stack size (kbytes): 0
+	Average total size (kbytes): 0
+	Maximum resident set size (kbytes): 598976
+	Average resident set size (kbytes): 0
+	Major (requiring I/O) page faults: 22578
+	Minor (reclaiming a frame) page faults: 13752672
+	Voluntary context switches: 44046
+	Involuntary context switches: 503935
+	Swaps: 0
+	File system inputs: 443688
+	File system outputs: 108824
+	Socket messages sent: 0
+	Socket messages received: 0
+	Signals delivered: 0
+	Page size (bytes): 4096
+	Exit status: 0

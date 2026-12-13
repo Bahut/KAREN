@@ -1,0 +1,197 @@
+minimal  word_1         max=20000  dummy  {}                           fit=   2.1s best-dev-macro_f1=0.0755
+minimal  word_1         max=20000  nb     {"alpha": 0.03}              fit=   0.4s best-dev-macro_f1=0.3044
+minimal  word_1         max=20000  nb     {"alpha": 0.1}               fit=   0.4s best-dev-macro_f1=0.2893
+minimal  word_1         max=20000  nb     {"alpha": 0.3}               fit=   0.5s best-dev-macro_f1=0.2282
+minimal  word_1         max=20000  logreg {"C": 1.0}                   fit=   3.2s best-dev-macro_f1=0.4996
+minimal  word_1         max=20000  logreg {"C": 4.0}                   fit=   4.3s best-dev-macro_f1=0.5056
+minimal  word_1         max=20000  logreg {"C": 16.0}                  fit=   5.2s best-dev-macro_f1=0.4686
+minimal  word_1         max=20000  svm    {"C": 0.05}                  fit=   2.8s best-dev-macro_f1=0.5150
+minimal  word_1         max=20000  svm    {"C": 0.2}                   fit=   3.6s best-dev-macro_f1=0.5162
+minimal  word_1         max=20000  svm    {"C": 1.0}                   fit=   3.8s best-dev-macro_f1=0.4831
+minimal  word_1         max=0      dummy  {}                           fit=   0.3s best-dev-macro_f1=0.0755
+minimal  word_1         max=0      nb     {"alpha": 0.03}              fit=   0.5s best-dev-macro_f1=0.3044
+minimal  word_1         max=0      nb     {"alpha": 0.1}               fit=   0.5s best-dev-macro_f1=0.2893
+minimal  word_1         max=0      nb     {"alpha": 0.3}               fit=   0.4s best-dev-macro_f1=0.2282
+minimal  word_1         max=0      logreg {"C": 1.0}                   fit=   2.7s best-dev-macro_f1=0.4996
+minimal  word_1         max=0      logreg {"C": 4.0}                   fit=   4.0s best-dev-macro_f1=0.5056
+minimal  word_1         max=0      logreg {"C": 16.0}                  fit=   5.7s best-dev-macro_f1=0.4686
+minimal  word_1         max=0      svm    {"C": 0.05}                  fit=   2.7s best-dev-macro_f1=0.5150
+minimal  word_1         max=0      svm    {"C": 0.2}                   fit=   3.4s best-dev-macro_f1=0.5162
+minimal  word_1         max=0      svm    {"C": 1.0}                   fit=   4.0s best-dev-macro_f1=0.4831
+minimal  word_12        max=20000  dummy  {}                           fit=   0.3s best-dev-macro_f1=0.0755
+minimal  word_12        max=20000  nb     {"alpha": 0.03}              fit=   0.5s best-dev-macro_f1=0.3761
+minimal  word_12        max=20000  nb     {"alpha": 0.1}               fit=   0.5s best-dev-macro_f1=0.3894
+minimal  word_12        max=20000  nb     {"alpha": 0.3}               fit=   0.5s best-dev-macro_f1=0.3405
+minimal  word_12        max=20000  logreg {"C": 1.0}                   fit=   4.0s best-dev-macro_f1=0.4946
+minimal  word_12        max=20000  logreg {"C": 4.0}                   fit=   5.5s best-dev-macro_f1=0.4987
+minimal  word_12        max=20000  logreg {"C": 16.0}                  fit=   8.7s best-dev-macro_f1=0.4737
+minimal  word_12        max=20000  svm    {"C": 0.05}                  fit=   3.3s best-dev-macro_f1=0.5106
+minimal  word_12        max=20000  svm    {"C": 0.2}                   fit=   4.6s best-dev-macro_f1=0.5133
+minimal  word_12        max=20000  svm    {"C": 1.0}                   fit=   5.1s best-dev-macro_f1=0.4832
+minimal  word_12        max=0      dummy  {}                           fit=   0.3s best-dev-macro_f1=0.0755
+minimal  word_12        max=0      nb     {"alpha": 0.03}              fit=   0.6s best-dev-macro_f1=0.3509
+minimal  word_12        max=0      nb     {"alpha": 0.1}               fit=   0.5s best-dev-macro_f1=0.3169
+minimal  word_12        max=0      nb     {"alpha": 0.3}               fit=   0.5s best-dev-macro_f1=0.2510
+minimal  word_12        max=0      logreg {"C": 1.0}                   fit=   4.9s best-dev-macro_f1=0.4946
+minimal  word_12        max=0      logreg {"C": 4.0}                   fit=   6.4s best-dev-macro_f1=0.5011
+minimal  word_12        max=0      logreg {"C": 16.0}                  fit=   8.5s best-dev-macro_f1=0.4860
+minimal  word_12        max=0      svm    {"C": 0.05}                  fit=   2.2s best-dev-macro_f1=0.5092
+minimal  word_12        max=0      svm    {"C": 0.2}                   fit=   2.3s best-dev-macro_f1=0.5140
+minimal  word_12        max=0      svm    {"C": 1.0}                   fit=   3.7s best-dev-macro_f1=0.4915
+minimal  char_25        max=20000  dummy  {}                           fit=   0.4s best-dev-macro_f1=0.0755
+minimal  char_25        max=20000  nb     {"alpha": 0.03}              fit=   1.1s best-dev-macro_f1=0.4172
+minimal  char_25        max=20000  nb     {"alpha": 0.1}               fit=   1.0s best-dev-macro_f1=0.4127
+minimal  char_25        max=20000  nb     {"alpha": 0.3}               fit=   0.9s best-dev-macro_f1=0.3787
+minimal  char_25        max=20000  logreg {"C": 1.0}                   fit=  16.1s best-dev-macro_f1=0.5059
+minimal  char_25        max=20000  logreg {"C": 4.0}                   fit=  23.2s best-dev-macro_f1=0.5032
+minimal  char_25        max=20000  logreg {"C": 16.0}                  fit=  36.0s best-dev-macro_f1=0.4756
+minimal  char_25        max=20000  svm    {"C": 0.05}                  fit=  14.7s best-dev-macro_f1=0.5132
+minimal  char_25        max=20000  svm    {"C": 0.2}                   fit=  17.0s best-dev-macro_f1=0.5123
+minimal  char_25        max=20000  svm    {"C": 1.0}                   fit=  21.5s best-dev-macro_f1=0.4894
+minimal  char_25        max=0      dummy  {}                           fit=   0.3s best-dev-macro_f1=0.0755
+minimal  char_25        max=0      nb     {"alpha": 0.03}              fit=   1.1s best-dev-macro_f1=0.3494
+minimal  char_25        max=0      nb     {"alpha": 0.1}               fit=   1.0s best-dev-macro_f1=0.2858
+minimal  char_25        max=0      nb     {"alpha": 0.3}               fit=   1.0s best-dev-macro_f1=0.2010
+minimal  char_25        max=0      logreg {"C": 1.0}                   fit=  19.7s best-dev-macro_f1=0.5039
+minimal  char_25        max=0      logreg {"C": 4.0}                   fit=  37.0s best-dev-macro_f1=0.5010
+minimal  char_25        max=0      logreg {"C": 16.0}                  fit=  49.4s best-dev-macro_f1=0.4696
+minimal  char_25        max=0      svm    {"C": 0.05}                  fit=   6.6s best-dev-macro_f1=0.5142
+minimal  char_25        max=0      svm    {"C": 0.2}                   fit=   6.8s best-dev-macro_f1=0.5128
+minimal  char_25        max=0      svm    {"C": 1.0}                   fit=  10.7s best-dev-macro_f1=0.4843
+minimal  word12_char25  max=20000  dummy  {}                           fit=   0.3s best-dev-macro_f1=0.0755
+minimal  word12_char25  max=20000  nb     {"alpha": 0.03}              fit=   1.0s best-dev-macro_f1=0.4289
+minimal  word12_char25  max=20000  nb     {"alpha": 0.1}               fit=   1.0s best-dev-macro_f1=0.4371
+minimal  word12_char25  max=20000  nb     {"alpha": 0.3}               fit=   1.0s best-dev-macro_f1=0.3957
+minimal  word12_char25  max=20000  logreg {"C": 1.0}                   fit=  22.1s best-dev-macro_f1=0.5192
+minimal  word12_char25  max=20000  logreg {"C": 4.0}                   fit=  31.5s best-dev-macro_f1=0.5048
+minimal  word12_char25  max=20000  logreg {"C": 16.0}                  fit= 107.4s best-dev-macro_f1=0.4807
+minimal  word12_char25  max=20000  svm    {"C": 0.05}                  fit=  33.0s best-dev-macro_f1=0.5252
+minimal  word12_char25  max=20000  svm    {"C": 0.2}                   fit=  24.8s best-dev-macro_f1=0.5194
+minimal  word12_char25  max=20000  svm    {"C": 1.0}                   fit=  27.2s best-dev-macro_f1=0.4806
+minimal  word12_char25  max=0      dummy  {}                           fit=   0.4s best-dev-macro_f1=0.0755
+minimal  word12_char25  max=0      nb     {"alpha": 0.03}              fit=   1.7s best-dev-macro_f1=0.3779
+minimal  word12_char25  max=0      nb     {"alpha": 0.1}               fit=   1.8s best-dev-macro_f1=0.3242
+minimal  word12_char25  max=0      nb     {"alpha": 0.3}               fit=   1.3s best-dev-macro_f1=0.2307
+minimal  word12_char25  max=0      logreg {"C": 1.0}                   fit=  29.8s best-dev-macro_f1=0.5183
+minimal  word12_char25  max=0      logreg {"C": 4.0}                   fit=  52.7s best-dev-macro_f1=0.5076
+minimal  word12_char25  max=0      logreg {"C": 16.0}                  fit=  55.0s best-dev-macro_f1=0.4896
+minimal  word12_char25  max=0      svm    {"C": 0.05}                  fit=   6.9s best-dev-macro_f1=0.5241
+minimal  word12_char25  max=0      svm    {"C": 0.2}                   fit=   7.6s best-dev-macro_f1=0.5216
+minimal  word12_char25  max=0      svm    {"C": 1.0}                   fit=  13.6s best-dev-macro_f1=0.4869
+extended word_1         max=20000  dummy  {}                           fit=   0.3s best-dev-macro_f1=0.0755
+extended word_1         max=20000  nb     {"alpha": 0.03}              fit=   0.4s best-dev-macro_f1=0.3072
+extended word_1         max=20000  nb     {"alpha": 0.1}               fit=   0.4s best-dev-macro_f1=0.2936
+extended word_1         max=20000  nb     {"alpha": 0.3}               fit=   0.4s best-dev-macro_f1=0.2349
+extended word_1         max=20000  logreg {"C": 1.0}                   fit=   3.3s best-dev-macro_f1=0.5023
+extended word_1         max=20000  logreg {"C": 4.0}                   fit=   3.8s best-dev-macro_f1=0.5135
+extended word_1         max=20000  logreg {"C": 16.0}                  fit=   5.9s best-dev-macro_f1=0.4818
+extended word_1         max=20000  svm    {"C": 0.05}                  fit=   2.4s best-dev-macro_f1=0.5172
+extended word_1         max=20000  svm    {"C": 0.2}                   fit=   3.1s best-dev-macro_f1=0.5235
+extended word_1         max=20000  svm    {"C": 1.0}                   fit=   3.3s best-dev-macro_f1=0.4926
+extended word_1         max=0      dummy  {}                           fit=   0.3s best-dev-macro_f1=0.0755
+extended word_1         max=0      nb     {"alpha": 0.03}              fit=   0.4s best-dev-macro_f1=0.3072
+extended word_1         max=0      nb     {"alpha": 0.1}               fit=   0.4s best-dev-macro_f1=0.2936
+extended word_1         max=0      nb     {"alpha": 0.3}               fit=   0.3s best-dev-macro_f1=0.2349
+extended word_1         max=0      logreg {"C": 1.0}                   fit=   2.6s best-dev-macro_f1=0.5023
+extended word_1         max=0      logreg {"C": 4.0}                   fit=   3.8s best-dev-macro_f1=0.5135
+extended word_1         max=0      logreg {"C": 16.0}                  fit=   4.9s best-dev-macro_f1=0.4818
+extended word_1         max=0      svm    {"C": 0.05}                  fit=   2.3s best-dev-macro_f1=0.5172
+extended word_1         max=0      svm    {"C": 0.2}                   fit=   3.7s best-dev-macro_f1=0.5235
+extended word_1         max=0      svm    {"C": 1.0}                   fit=   4.3s best-dev-macro_f1=0.4926
+extended word_12        max=20000  dummy  {}                           fit=   0.3s best-dev-macro_f1=0.0755
+extended word_12        max=20000  nb     {"alpha": 0.03}              fit=   0.4s best-dev-macro_f1=0.3764
+extended word_12        max=20000  nb     {"alpha": 0.1}               fit=   0.4s best-dev-macro_f1=0.3901
+extended word_12        max=20000  nb     {"alpha": 0.3}               fit=   0.4s best-dev-macro_f1=0.3535
+extended word_12        max=20000  logreg {"C": 1.0}                   fit=   3.3s best-dev-macro_f1=0.4971
+extended word_12        max=20000  logreg {"C": 4.0}                   fit=   5.2s best-dev-macro_f1=0.4989
+extended word_12        max=20000  logreg {"C": 16.0}                  fit=   7.0s best-dev-macro_f1=0.4749
+extended word_12        max=20000  svm    {"C": 0.05}                  fit=   3.7s best-dev-macro_f1=0.5130
+extended word_12        max=20000  svm    {"C": 0.2}                   fit=   3.7s best-dev-macro_f1=0.5182
+extended word_12        max=20000  svm    {"C": 1.0}                   fit=   5.1s best-dev-macro_f1=0.4897
+extended word_12        max=0      dummy  {}                           fit=   0.3s best-dev-macro_f1=0.0755
+extended word_12        max=0      nb     {"alpha": 0.03}              fit=   0.4s best-dev-macro_f1=0.3587
+extended word_12        max=0      nb     {"alpha": 0.1}               fit=   0.5s best-dev-macro_f1=0.3305
+extended word_12        max=0      nb     {"alpha": 0.3}               fit=   0.5s best-dev-macro_f1=0.2601
+extended word_12        max=0      logreg {"C": 1.0}                   fit=   4.1s best-dev-macro_f1=0.4966
+extended word_12        max=0      logreg {"C": 4.0}                   fit=   5.8s best-dev-macro_f1=0.5051
+extended word_12        max=0      logreg {"C": 16.0}                  fit=   8.3s best-dev-macro_f1=0.4908
+extended word_12        max=0      svm    {"C": 0.05}                  fit=   1.7s best-dev-macro_f1=0.5106
+extended word_12        max=0      svm    {"C": 0.2}                   fit=   2.0s best-dev-macro_f1=0.5169
+extended word_12        max=0      svm    {"C": 1.0}                   fit=   3.0s best-dev-macro_f1=0.4957
+extended char_25        max=20000  dummy  {}                           fit=   0.3s best-dev-macro_f1=0.0755
+extended char_25        max=20000  nb     {"alpha": 0.03}              fit=   0.9s best-dev-macro_f1=0.3944
+extended char_25        max=20000  nb     {"alpha": 0.1}               fit=   0.8s best-dev-macro_f1=0.3826
+extended char_25        max=20000  nb     {"alpha": 0.3}               fit=   0.8s best-dev-macro_f1=0.3447
+extended char_25        max=20000  logreg {"C": 1.0}                   fit=  18.7s best-dev-macro_f1=0.5105
+extended char_25        max=20000  logreg {"C": 4.0}                   fit=  27.1s best-dev-macro_f1=0.5068
+extended char_25        max=20000  logreg {"C": 16.0}                  fit=  39.1s best-dev-macro_f1=0.4746
+extended char_25        max=20000  svm    {"C": 0.05}                  fit=  16.2s best-dev-macro_f1=0.5194
+extended char_25        max=20000  svm    {"C": 0.2}                   fit=  18.0s best-dev-macro_f1=0.5223
+extended char_25        max=20000  svm    {"C": 1.0}                   fit=  23.5s best-dev-macro_f1=0.4916
+extended char_25        max=0      dummy  {}                           fit=   0.3s best-dev-macro_f1=0.0755
+extended char_25        max=0      nb     {"alpha": 0.03}              fit=   1.1s best-dev-macro_f1=0.3456
+extended char_25        max=0      nb     {"alpha": 0.1}               fit=   1.0s best-dev-macro_f1=0.2927
+extended char_25        max=0      nb     {"alpha": 0.3}               fit=   1.0s best-dev-macro_f1=0.2186
+extended char_25        max=0      logreg {"C": 1.0}                   fit=  21.2s best-dev-macro_f1=0.5050
+extended char_25        max=0      logreg {"C": 4.0}                   fit=  28.5s best-dev-macro_f1=0.5040
+extended char_25        max=0      logreg {"C": 16.0}                  fit=  43.7s best-dev-macro_f1=0.4676
+extended char_25        max=0      svm    {"C": 0.05}                  fit=   6.2s best-dev-macro_f1=0.5201
+extended char_25        max=0      svm    {"C": 0.2}                   fit=   6.9s best-dev-macro_f1=0.5221
+extended char_25        max=0      svm    {"C": 1.0}                   fit=  11.6s best-dev-macro_f1=0.4852
+extended word12_char25  max=20000  dummy  {}                           fit=   0.3s best-dev-macro_f1=0.0755
+extended word12_char25  max=20000  nb     {"alpha": 0.03}              fit=   1.0s best-dev-macro_f1=0.4189
+extended word12_char25  max=20000  nb     {"alpha": 0.1}               fit=   1.0s best-dev-macro_f1=0.4201
+extended word12_char25  max=20000  nb     {"alpha": 0.3}               fit=   1.0s best-dev-macro_f1=0.3847
+extended word12_char25  max=20000  logreg {"C": 1.0}                   fit=  25.5s best-dev-macro_f1=0.5280
+extended word12_char25  max=20000  logreg {"C": 4.0}                   fit=  35.6s best-dev-macro_f1=0.5146
+extended word12_char25  max=20000  logreg {"C": 16.0}                  fit=  53.8s best-dev-macro_f1=0.4895
+extended word12_char25  max=20000  svm    {"C": 0.05}                  fit=  29.3s best-dev-macro_f1=0.5285
+extended word12_char25  max=20000  svm    {"C": 0.2}                   fit=  34.4s best-dev-macro_f1=0.5303
+extended word12_char25  max=20000  svm    {"C": 1.0}                   fit=  33.0s best-dev-macro_f1=0.4925
+extended word12_char25  max=0      dummy  {}                           fit=   0.3s best-dev-macro_f1=0.0755
+extended word12_char25  max=0      nb     {"alpha": 0.03}              fit=   1.2s best-dev-macro_f1=0.3771
+extended word12_char25  max=0      nb     {"alpha": 0.1}               fit=   1.2s best-dev-macro_f1=0.3357
+extended word12_char25  max=0      nb     {"alpha": 0.3}               fit=   1.2s best-dev-macro_f1=0.2497
+extended word12_char25  max=0      logreg {"C": 1.0}                   fit=  30.8s best-dev-macro_f1=0.5253
+extended word12_char25  max=0      logreg {"C": 4.0}                   fit=  54.7s best-dev-macro_f1=0.5167
+extended word12_char25  max=0      logreg {"C": 16.0}                  fit= 124.6s best-dev-macro_f1=0.4969
+extended word12_char25  max=0      svm    {"C": 0.05}                  fit=   7.5s best-dev-macro_f1=0.5308
+extended word12_char25  max=0      svm    {"C": 0.2}                   fit=   8.1s best-dev-macro_f1=0.5287
+extended word12_char25  max=0      svm    {"C": 1.0}                   fit=  15.8s best-dev-macro_f1=0.4942
+{
+  "selection_metric": "macro_f1",
+  "selected": "svm",
+  "total_train_s": 1851.0,
+  "n_configs": 640,
+  "peak_rss_mb": {
+    "self": 701.79296875,
+    "children": 0.0
+  }
+}
+dummy   dev macro_f1=0.0755 micro_f1=0.0806 -> models/baseline/dummy.joblib
+nb      dev macro_f1=0.4371 micro_f1=0.5115 -> models/baseline/nb.joblib
+logreg  dev macro_f1=0.5280 micro_f1=0.5729 -> models/baseline/logreg.joblib
+svm     dev macro_f1=0.5308 micro_f1=0.5799 -> models/baseline/svm.joblib
+	Command being timed: "uv run karen train --config configs/baseline.toml"
+	User time (seconds): 20217.95
+	System time (seconds): 278.22
+	Percent of CPU this job got: 1100%
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 31:02.74
+	Average shared text size (kbytes): 0
+	Average unshared data size (kbytes): 0
+	Average stack size (kbytes): 0
+	Average total size (kbytes): 0
+	Maximum resident set size (kbytes): 718636
+	Average resident set size (kbytes): 0
+	Major (requiring I/O) page faults: 164869
+	Minor (reclaiming a frame) page faults: 48189608
+	Voluntary context switches: 316704
+	Involuntary context switches: 4242310
+	Swaps: 0
+	File system inputs: 1464512
+	File system outputs: 109280
+	Socket messages sent: 0
+	Socket messages received: 0
+	Signals delivered: 0
+	Page size (bytes): 4096
+	Exit status: 0

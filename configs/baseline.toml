@@ -1,0 +1,26 @@
+# KAREN v0.1.0 baseline experiment. Selection uses the dev split only.
+[experiment]
+name = "baseline"
+seed = 0
+n_jobs = 4                 # one-vs-rest label fits run in parallel; keep low on 12 GB RAM
+selection_metric = "macro_f1"
+output_dir = "experiments/baseline"
+model_dir = "models/baseline"
+
+[search]
+preprocessing = ["minimal", "extended"]
+features = ["word_1", "word_12", "char_25", "word12_char25"]
+max_features = [20000, 0]  # 0 = no cap (min_df=2 still applies)
+threshold_modes = ["global", "per_label"]
+fallback = [false, true]   # true: if no label passes, predict the top-margin label
+
+[models.dummy]
+
+[models.nb]
+alpha = [0.03, 0.1, 0.3]
+
+[models.logreg]
+C = [1.0, 4.0, 16.0]
+
+[models.svm]
+C = [0.05, 0.2, 1.0]

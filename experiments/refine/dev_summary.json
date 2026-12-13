@@ -1,0 +1,106 @@
+{
+  "selection_metric": "macro_f1",
+  "selected": "svm",
+  "total_train_s": 275.6,
+  "n_configs": 32,
+  "peak_rss_mb": {
+    "self": 584.9375,
+    "children": 0.0
+  },
+  "best_per_model": {
+    "dummy": {
+      "preprocessing": "extended",
+      "features": "word12_char25",
+      "max_features": 20000,
+      "n_features": 40000,
+      "model": "dummy",
+      "params": {},
+      "threshold_mode": "per_label",
+      "fallback": false,
+      "vectorize_s": 17.3,
+      "fit_s": 2.59,
+      "macro_f1": 0.0755,
+      "micro_f1": 0.0806,
+      "weighted_f1": 0.2012,
+      "micro_precision": 0.042,
+      "micro_recall": 1.0,
+      "hamming_loss": 0.958,
+      "subset_accuracy": 0.0,
+      "mean_labels_pred": 28.0,
+      "path": "models/refine/dummy.joblib",
+      "size_mb": 0.37
+    },
+    "nb": {
+      "preprocessing": "extended",
+      "features": "word12_char25",
+      "max_features": 20000,
+      "n_features": 40000,
+      "model": "nb",
+      "params": {
+        "alpha": 0.1
+      },
+      "threshold_mode": "per_label",
+      "fallback": false,
+      "vectorize_s": 17.3,
+      "fit_s": 1.41,
+      "macro_f1": 0.4201,
+      "micro_f1": 0.503,
+      "weighted_f1": 0.5048,
+      "micro_precision": 0.4446,
+      "micro_recall": 0.579,
+      "hamming_loss": 0.0481,
+      "subset_accuracy": 0.307,
+      "mean_labels_pred": 1.5313,
+      "path": "models/refine/nb.joblib",
+      "size_mb": 20.71
+    },
+    "logreg": {
+      "preprocessing": "extended",
+      "features": "word12_char25",
+      "max_features": 20000,
+      "n_features": 40000,
+      "model": "logreg",
+      "params": {
+        "C": 1.0
+      },
+      "threshold_mode": "per_label",
+      "fallback": false,
+      "vectorize_s": 17.3,
+      "fit_s": 24.79,
+      "macro_f1": 0.528,
+      "micro_f1": 0.5729,
+      "weighted_f1": 0.5783,
+      "micro_precision": 0.5052,
+      "micro_recall": 0.6614,
+      "hamming_loss": 0.0414,
+      "subset_accuracy": 0.3491,
+      "mean_labels_pred": 1.5394,
+      "path": "models/refine/logreg.joblib",
+      "size_mb": 8.28
+    },
+    "svm": {
+      "preprocessing": "extended",
+      "features": "word12_char25",
+      "max_features": 0,
+      "n_features": 134789,
+      "model": "svm",
+      "params": {
+        "C": 0.05
+      },
+      "threshold_mode": "per_label",
+      "fallback": false,
+      "vectorize_s": 12.13,
+      "fit_s": 7.66,
+      "macro_f1": 0.5308,
+      "micro_f1": 0.5799,
+      "weighted_f1": 0.581,
+      "micro_precision": 0.5167,
+      "micro_recall": 0.6607,
+      "hamming_loss": 0.0402,
+      "subset_accuracy": 0.3551,
+      "mean_labels_pred": 1.5033,
+      "path": "models/refine/svm.joblib",
+      "size_mb": 23.7
+    }
+  }
+}
