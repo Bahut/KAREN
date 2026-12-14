@@ -1,0 +1,479 @@
+[
+  {
+    "category": "negation",
+    "text": "I am happy.",
+    "svm": {
+      "labels": [
+        "joy"
+      ],
+      "uncertain": false,
+      "model_version": "baseline-svm"
+    },
+    "transformer": {
+      "labels": [
+        "joy"
+      ],
+      "uncertain": false,
+      "model_version": "distilbert-sqrt_weighted"
+    }
+  },
+  {
+    "category": "negation",
+    "text": "I am not happy.",
+    "svm": {
+      "labels": [
+        "joy",
+        "disapproval",
+        "sadness"
+      ],
+      "uncertain": true,
+      "model_version": "baseline-svm"
+    },
+    "transformer": {
+      "labels": [
+        "disapproval",
+        "disappointment"
+      ],
+      "uncertain": false,
+      "model_version": "distilbert-sqrt_weighted"
+    }
+  },
+  {
+    "category": "negation",
+    "text": "I am not unhappy with how it went.",
+    "svm": {
+      "labels": [
+        "joy",
+        "disapproval"
+      ],
+      "uncertain": false,
+      "model_version": "baseline-svm"
+    },
+    "transformer": {
+      "labels": [
+        "neutral",
+        "disapproval"
+      ],
+      "uncertain": false,
+      "model_version": "distilbert-sqrt_weighted"
+    }
+  },
+  {
+    "category": "negation",
+    "text": "I don't hate it.",
+    "svm": {
+      "labels": [
+        "disapproval",
+        "anger"
+      ],
+      "uncertain": false,
+      "model_version": "baseline-svm"
+    },
+    "transformer": {
+      "labels": [
+        "disapproval",
+        "anger",
+        "annoyance"
+      ],
+      "uncertain": false,
+      "model_version": "distilbert-sqrt_weighted"
+    }
+  },
+  {
+    "category": "sarcasm",
+    "text": "Wow, another terrible day. How wonderful.",
+    "svm": {
+      "labels": [
+        "surprise",
+        "admiration",
+        "fear",
+        "excitement"
+      ],
+      "uncertain": true,
+      "model_version": "baseline-svm"
+    },
+    "transformer": {
+      "labels": [
+        "admiration",
+        "surprise"
+      ],
+      "uncertain": true,
+      "model_version": "distilbert-sqrt_weighted"
+    }
+  },
+  {
+    "category": "sarcasm",
+    "text": "Oh great, my flight got cancelled again. Just perfect.",
+    "svm": {
+      "labels": [
+        "admiration"
+      ],
+      "uncertain": false,
+      "model_version": "baseline-svm"
+    },
+    "transformer": {
+      "labels": [
+        "admiration"
+      ],
+      "uncertain": false,
+      "model_version": "distilbert-sqrt_weighted"
+    }
+  },
+  {
+    "category": "sarcasm",
+    "text": "Thanks a lot for ruining my weekend.",
+    "svm": {
+      "labels": [
+        "gratitude"
+      ],
+      "uncertain": false,
+      "model_version": "baseline-svm"
+    },
+    "transformer": {
+      "labels": [
+        "gratitude"
+      ],
+      "uncertain": false,
+      "model_version": "distilbert-sqrt_weighted"
+    }
+  },
+  {
+    "category": "ambiguous",
+    "text": "I'm fine, don't worry about me.",
+    "svm": {
+      "labels": [
+        "caring"
+      ],
+      "uncertain": false,
+      "model_version": "baseline-svm"
+    },
+    "transformer": {
+      "labels": [
+        "caring"
+      ],
+      "uncertain": false,
+      "model_version": "distilbert-sqrt_weighted"
+    }
+  },
+  {
+    "category": "ambiguous",
+    "text": "Well, that happened.",
+    "svm": {
+      "labels": [
+        "neutral"
+      ],
+      "uncertain": false,
+      "model_version": "baseline-svm"
+    },
+    "transformer": {
+      "labels": [
+        "neutral",
+        "realization"
+      ],
+      "uncertain": false,
+      "model_version": "distilbert-sqrt_weighted"
+    }
+  },
+  {
+    "category": "ambiguous",
+    "text": "I don't know how to feel about this.",
+    "svm": {
+      "labels": [
+        "confusion"
+      ],
+      "uncertain": false,
+      "model_version": "baseline-svm"
+    },
+    "transformer": {
+      "labels": [
+        "confusion"
+      ],
+      "uncertain": false,
+      "model_version": "distilbert-sqrt_weighted"
+    }
+  },
+  {
+    "category": "mixed",
+    "text": "I'm happy for her, but I still miss her.",
+    "svm": {
+      "labels": [
+        "joy",
+        "sadness",
+        "disappointment"
+      ],
+      "uncertain": true,
+      "model_version": "baseline-svm"
+    },
+    "transformer": {
+      "labels": [
+        "sadness"
+      ],
+      "uncertain": false,
+      "model_version": "distilbert-sqrt_weighted"
+    }
+  },
+  {
+    "category": "mixed",
+    "text": "I got the job, but I'm terrified I'll mess it up.",
+    "svm": {
+      "labels": [
+        "fear"
+      ],
+      "uncertain": false,
+      "model_version": "baseline-svm"
+    },
+    "transformer": {
+      "labels": [
+        "fear"
+      ],
+      "uncertain": false,
+      "model_version": "distilbert-sqrt_weighted"
+    }
+  },
+  {
+    "category": "mixed",
+    "text": "It was funny and sad at the same time.",
+    "svm": {
+      "labels": [
+        "amusement",
+        "sadness"
+      ],
+      "uncertain": false,
+      "model_version": "baseline-svm"
+    },
+    "transformer": {
+      "labels": [
+        "amusement",
+        "sadness"
+      ],
+      "uncertain": true,
+      "model_version": "distilbert-sqrt_weighted"
+    }
+  },
+  {
+    "category": "indirect",
+    "text": "I pretend to be happy.",
+    "svm": {
+      "labels": [
+        "joy"
+      ],
+      "uncertain": false,
+      "model_version": "baseline-svm"
+    },
+    "transformer": {
+      "labels": [
+        "joy"
+      ],
+      "uncertain": false,
+      "model_version": "distilbert-sqrt_weighted"
+    }
+  },
+  {
+    "category": "indirect",
+    "text": "Everyone thinks I am happy.",
+    "svm": {
+      "labels": [
+        "joy"
+      ],
+      "uncertain": false,
+      "model_version": "baseline-svm"
+    },
+    "transformer": {
+      "labels": [
+        "joy"
+      ],
+      "uncertain": false,
+      "model_version": "distilbert-sqrt_weighted"
+    }
+  },
+  {
+    "category": "indirect",
+    "text": "I wish someone could understand me.",
+    "svm": {
+      "labels": [
+        "desire"
+      ],
+      "uncertain": false,
+      "model_version": "baseline-svm"
+    },
+    "transformer": {
+      "labels": [
+        "desire"
+      ],
+      "uncertain": false,
+      "model_version": "distilbert-sqrt_weighted"
+    }
+  },
+  {
+    "category": "indirect",
+    "text": "I keep checking my phone, hoping they'll call.",
+    "svm": {
+      "labels": [
+        "optimism"
+      ],
+      "uncertain": false,
+      "model_version": "baseline-svm"
+    },
+    "transformer": {
+      "labels": [
+        "optimism"
+      ],
+      "uncertain": false,
+      "model_version": "distilbert-sqrt_weighted"
+    }
+  },
+  {
+    "category": "length",
+    "text": "Great.",
+    "svm": {
+      "labels": [
+        "admiration"
+      ],
+      "uncertain": false,
+      "model_version": "baseline-svm"
+    },
+    "transformer": {
+      "labels": [
+        "admiration"
+      ],
+      "uncertain": false,
+      "model_version": "distilbert-sqrt_weighted"
+    }
+  },
+  {
+    "category": "length",
+    "text": "Great, I finally finished the project after three months of late nights, and the whole team loved it.",
+    "svm": {
+      "labels": [
+        "admiration",
+        "love"
+      ],
+      "uncertain": false,
+      "model_version": "baseline-svm"
+    },
+    "transformer": {
+      "labels": [
+        "admiration"
+      ],
+      "uncertain": false,
+      "model_version": "distilbert-sqrt_weighted"
+    }
+  },
+  {
+    "category": "rare_labels",
+    "text": "My grandfather passed away last night.",
+    "svm": {
+      "labels": [
+        "neutral",
+        "grief"
+      ],
+      "uncertain": true,
+      "model_version": "baseline-svm"
+    },
+    "transformer": {
+      "labels": [
+        "sadness",
+        "neutral",
+        "grief"
+      ],
+      "uncertain": true,
+      "model_version": "distilbert-sqrt_weighted"
+    }
+  },
+  {
+    "category": "rare_labels",
+    "text": "Phew, the test results came back negative.",
+    "svm": {
+      "labels": [
+        "neutral"
+      ],
+      "uncertain": false,
+      "model_version": "baseline-svm"
+    },
+    "transformer": {
+      "labels": [
+        "disapproval",
+        "disappointment",
+        "neutral"
+      ],
+      "uncertain": false,
+      "model_version": "distilbert-sqrt_weighted"
+    }
+  },
+  {
+    "category": "rare_labels",
+    "text": "I'm so proud of my little sister for graduating.",
+    "svm": {
+      "labels": [
+        "pride",
+        "admiration"
+      ],
+      "uncertain": true,
+      "model_version": "baseline-svm"
+    },
+    "transformer": {
+      "labels": [
+        "pride",
+        "admiration"
+      ],
+      "uncertain": false,
+      "model_version": "distilbert-sqrt_weighted"
+    }
+  },
+  {
+    "category": "rare_labels",
+    "text": "I'm really nervous about the interview tomorrow.",
+    "svm": {
+      "labels": [
+        "nervousness"
+      ],
+      "uncertain": false,
+      "model_version": "baseline-svm"
+    },
+    "transformer": {
+      "labels": [
+        "nervousness",
+        "fear"
+      ],
+      "uncertain": true,
+      "model_version": "distilbert-sqrt_weighted"
+    }
+  },
+  {
+    "category": "rare_labels",
+    "text": "I'm so embarrassed, I called my teacher mom.",
+    "svm": {
+      "labels": [
+        "embarrassment"
+      ],
+      "uncertain": false,
+      "model_version": "baseline-svm"
+    },
+    "transformer": {
+      "labels": [
+        "embarrassment"
+      ],
+      "uncertain": false,
+      "model_version": "distilbert-sqrt_weighted"
+    }
+  },
+  {
+    "category": "rare_labels",
+    "text": "I'm sorry, I shouldn't have said that to you.",
+    "svm": {
+      "labels": [
+        "remorse",
+        "sadness"
+      ],
+      "uncertain": false,
+      "model_version": "baseline-svm"
+    },
+    "transformer": {
+      "labels": [
+        "remorse"
+      ],
+      "uncertain": false,
+      "model_version": "distilbert-sqrt_weighted"
+    }
+  }
+]

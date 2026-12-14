@@ -1,0 +1,31 @@
+# KAREN v0.2.0 DistilBERT experiment. Selection: max dev macro F1 over runs x epochs x threshold modes.
+# Test is never read during training; evaluate with `karen evaluate --split test` after selection.
+[experiment]
+kind = "transformer"
+name = "distilbert"
+pretrained = "distilbert/distilbert-base-cased"
+revision = "6ea81172465e8b0ad3fddeed32b986cdcdcffcf0"
+seed = 0
+device = "auto"
+output_dir = "experiments/transformer"
+model_dir = "models/transformer"
+max_length = 64          # DistilBERT-cased tokens incl. specials: train p99 42, p99.9 55, 0.035% (15) truncated
+batch_size = 16
+grad_accum = 2           # effective batch 32
+lr = 2e-5
+weight_decay = 0.01
+scheduler = "linear"
+warmup_ratio = 0.1
+epochs = 3
+patience = 1             # stop after 1 epoch without dev macro F1 gain
+amp = true               # fp16 autocast on CUDA only; CPU runs fp32
+log_every = 50
+
+[[runs]]
+name = "unweighted"
+class_weighting = "none"
+
+[[runs]]
+name = "sqrt_weighted"
+class_weighting = "sqrt" # pos_weight = clip(sqrt(neg/pos), 1, cap), train split only
+weight_cap = 10.0

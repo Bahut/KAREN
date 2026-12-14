@@ -1,7 +1,7 @@
 [project]
 name = "karen"
-version = "0.1.0"
-description = "KAREN: Knowledge-Aware Responsive Emotional Network. v0.1.0: classical multilabel text emotion classification on GoEmotions."
+version = "0.2.0"
+description = "KAREN: Knowledge-Aware Responsive Emotional Network. Multilabel text emotion classification on GoEmotions (classical baselines and DistilBERT)."
 readme = "README.md"
 license = "MIT"
 requires-python = ">=3.11"
@@ -14,6 +14,12 @@ dependencies = [
 
 [project.scripts]
 karen = "karen.cli:main"
+
+[project.optional-dependencies]
+transformer = [
+    "torch>=2.15.0",
+    "transformers>=5.27.1",
+]
 
 [dependency-groups]
 dev = ["pytest>=8"]

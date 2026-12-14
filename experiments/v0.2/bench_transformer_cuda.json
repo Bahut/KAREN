@@ -1,0 +1,16 @@
+{
+  "model": "distilbert-sqrt_weighted",
+  "device": "cuda",
+  "cpu_threads": 20,
+  "warmup": 20,
+  "single_text_n": 200,
+  "single_text_ms_median": 5.443,
+  "single_text_ms_p95": 7.341,
+  "batch_size": 64,
+  "batch_n": 2048,
+  "batch_texts_per_s": 1157.4,
+  "model_size_mb": 251.7,
+  "peak_rss_mb": 1444.9,
+  "torch_threads": 14,
+  "peak_vram_mb": 369.4
+}

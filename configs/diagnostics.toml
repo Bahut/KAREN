@@ -1,0 +1,16 @@
+# Qualitative diagnostic suite, written before inspecting any model output. Hand-written sentences,
+# not dataset text. All results are reported; none are filtered.
+[cases]
+negation = ["I am happy.", "I am not happy.", "I am not unhappy with how it went.", "I don't hate it."]
+sarcasm = ["Wow, another terrible day. How wonderful.", "Oh great, my flight got cancelled again. Just perfect.",
+           "Thanks a lot for ruining my weekend."]
+ambiguous = ["I'm fine, don't worry about me.", "Well, that happened.", "I don't know how to feel about this."]
+mixed = ["I'm happy for her, but I still miss her.", "I got the job, but I'm terrified I'll mess it up.",
+         "It was funny and sad at the same time."]
+indirect = ["I pretend to be happy.", "Everyone thinks I am happy.", "I wish someone could understand me.",
+            "I keep checking my phone, hoping they'll call."]
+length = ["Great.",
+          "Great, I finally finished the project after three months of late nights, and the whole team loved it."]
+rare_labels = ["My grandfather passed away last night.", "Phew, the test results came back negative.",
+               "I'm so proud of my little sister for graduating.", "I'm really nervous about the interview tomorrow.",
+               "I'm so embarrassed, I called my teacher mom.", "I'm sorry, I shouldn't have said that to you."]

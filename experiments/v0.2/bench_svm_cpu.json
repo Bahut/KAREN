@@ -1,0 +1,14 @@
+{
+  "model": "baseline-svm",
+  "device": "cpu",
+  "cpu_threads": 20,
+  "warmup": 20,
+  "single_text_n": 200,
+  "single_text_ms_median": 13.751,
+  "single_text_ms_p95": 14.474,
+  "batch_size": 64,
+  "batch_n": 2048,
+  "batch_texts_per_s": 1735.0,
+  "model_size_mb": 23.7,
+  "peak_rss_mb": 211.7
+}

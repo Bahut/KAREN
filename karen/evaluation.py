@@ -74,3 +74,21 @@ def bootstrap_ci(Y, P, n: int = 500, seed: int = 0) -> dict:
         for avg in ("micro", "macro"):
             stats[f"{avg}_f1"].append(f1_score(Y[i], P[i], average=avg, zero_division=0))
     return {k: [float(np.percentile(v, 2.5)), float(np.percentile(v, 97.5))] for k, v in stats.items()}
+
+
+def paired_bootstrap(Y, P_a, P_b, n: int = 1000, seed: int = 0) -> dict:
+    """CI of metric(a) - metric(b), resampling the SAME examples for both models each round."""
+    rng = np.random.default_rng(seed)
+    out = {}
+    for avg in ("macro", "micro"):
+        point = f1_score(Y, P_a, average=avg, zero_division=0) - f1_score(Y, P_b, average=avg, zero_division=0)
+        diffs = []
+        for _ in range(n):
+            i = rng.integers(0, len(Y), len(Y))
+            diffs.append(f1_score(Y[i], P_a[i], average=avg, zero_division=0)
+                         - f1_score(Y[i], P_b[i], average=avg, zero_division=0))
+        diffs = np.array(diffs)
+        out[f"{avg}_f1_diff"] = {"point": float(point), "ci95": [float(np.percentile(diffs, 2.5)),
+                                                                   float(np.percentile(diffs, 97.5))],
+                                 "share_of_resamples_a_le_b": float((diffs <= 0).mean())}
+    return out

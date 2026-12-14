@@ -1,0 +1,257 @@
+{
+  "selection": "max dev macro F1 over runs x epochs x threshold modes (+/- fallback)",
+  "selected": "sqrt_weighted",
+  "runs": [
+    {
+      "run": "unweighted",
+      "best_dev_macro_f1": 0.5154335095250568,
+      "train_s": 395.4,
+      "epochs_run": 3,
+      "steps": 4071,
+      "history": [
+        {
+          "type": "epoch",
+          "epoch": 0,
+          "step": 1357,
+          "epoch_s": 145.2,
+          "val_loss": 0.09609303202509067,
+          "best_mode": "per_label",
+          "val_macro_f1": 0.4461741929364565,
+          "val_micro_f1": 0.5229873908826382,
+          "modes": {
+            "default": {
+              "macro_f1": 0.2320347093236859,
+              "micro_f1": 0.5059947165210323
+            },
+            "default+fallback": {
+              "macro_f1": 0.34055911528055216,
+              "micro_f1": 0.5619401723846544
+            },
+            "global": {
+              "macro_f1": 0.3573171184281496,
+              "micro_f1": 0.5764856639436169
+            },
+            "global+fallback": {
+              "macro_f1": 0.36637114779326485,
+              "micro_f1": 0.5750155957579538
+            },
+            "per_label": {
+              "macro_f1": 0.4461741929364565,
+              "micro_f1": 0.5229873908826382
+            },
+            "per_label+fallback": {
+              "macro_f1": 0.4459319438878153,
+              "micro_f1": 0.5184188609135755
+            }
+          },
+          "peak_vram_mb": 1326.59130859375,
+          "peak_rss_mb": 1879.33203125
+        },
+        {
+          "type": "epoch",
+          "epoch": 1,
+          "step": 2714,
+          "epoch_s": 135.5,
+          "val_loss": 0.08787400215057939,
+          "best_mode": "per_label",
+          "val_macro_f1": 0.5040534776345561,
+          "val_micro_f1": 0.5941957697983276,
+          "modes": {
+            "default": {
+              "macro_f1": 0.34213043454668834,
+              "micro_f1": 0.550481939441145
+            },
+            "default+fallback": {
+              "macro_f1": 0.40362584235109217,
+              "micro_f1": 0.583816486009579
+            },
+            "global": {
+              "macro_f1": 0.41732038184094744,
+              "micro_f1": 0.5968693463383937
+            },
+            "global+fallback": {
+              "macro_f1": 0.4255886290707262,
+              "micro_f1": 0.5976285802279027
+            },
+            "per_label": {
+              "macro_f1": 0.5040534776345561,
+              "micro_f1": 0.5941957697983276
+            },
+            "per_label+fallback": {
+              "macro_f1": 0.5000889951131435,
+              "micro_f1": 0.5910710542863131
+            }
+          },
+          "peak_vram_mb": 1326.59130859375,
+          "peak_rss_mb": 2119.33203125
+        },
+        {
+          "type": "epoch",
+          "epoch": 2,
+          "step": 4071,
+          "epoch_s": 125.3,
+          "val_loss": 0.086442211759634,
+          "best_mode": "per_label",
+          "val_macro_f1": 0.5154335095250568,
+          "val_micro_f1": 0.5999155048584707,
+          "modes": {
+            "default": {
+              "macro_f1": 0.36522963445047957,
+              "micro_f1": 0.5623382846190704
+            },
+            "default+fallback": {
+              "macro_f1": 0.42824398772749633,
+              "micro_f1": 0.5866240967904554
+            },
+            "global": {
+              "macro_f1": 0.4424194264559636,
+              "micro_f1": 0.600312256049961
+            },
+            "global+fallback": {
+              "macro_f1": 0.4462783213690494,
+              "micro_f1": 0.59949390384173
+            },
+            "per_label": {
+              "macro_f1": 0.5154335095250568,
+              "micro_f1": 0.5999155048584707
+            },
+            "per_label+fallback": {
+              "macro_f1": 0.5120234655534632,
+              "micro_f1": 0.5970860184925749
+            }
+          },
+          "peak_vram_mb": 1326.59130859375,
+          "peak_rss_mb": 2119.33203125
+        }
+      ],
+      "best_dir": "models/transformer/unweighted/best",
+      "device": "cuda"
+    },
+    {
+      "run": "sqrt_weighted",
+      "best_dev_macro_f1": 0.5361480661468868,
+      "train_s": 370.1,
+      "epochs_run": 3,
+      "steps": 4071,
+      "history": [
+        {
+          "type": "epoch",
+          "epoch": 0,
+          "step": 1357,
+          "epoch_s": 126.3,
+          "val_loss": 0.12110833271252053,
+          "best_mode": "per_label",
+          "val_macro_f1": 0.5113785599521711,
+          "val_micro_f1": 0.5693221380298996,
+          "modes": {
+            "default": {
+              "macro_f1": 0.4562136882208617,
+              "micro_f1": 0.5708620942869731
+            },
+            "default+fallback": {
+              "macro_f1": 0.45746619116616655,
+              "micro_f1": 0.5710344827586207
+            },
+            "global": {
+              "macro_f1": 0.45304969350280905,
+              "micro_f1": 0.5745822937929992
+            },
+            "global+fallback": {
+              "macro_f1": 0.4543235730990121,
+              "micro_f1": 0.5750204567432865
+            },
+            "per_label": {
+              "macro_f1": 0.5113785599521711,
+              "micro_f1": 0.5693221380298996
+            },
+            "per_label+fallback": {
+              "macro_f1": 0.5104829642271852,
+              "micro_f1": 0.5666417961066269
+            }
+          },
+          "peak_vram_mb": 1326.591796875,
+          "peak_rss_mb": 2150.73046875
+        },
+        {
+          "type": "epoch",
+          "epoch": 1,
+          "step": 2714,
+          "epoch_s": 126.8,
+          "val_loss": 0.11912824360122484,
+          "best_mode": "per_label",
+          "val_macro_f1": 0.5324940627455285,
+          "val_micro_f1": 0.5942730668142205,
+          "modes": {
+            "default": {
+              "macro_f1": 0.49058311261724724,
+              "micro_f1": 0.5639434677697346
+            },
+            "default+fallback": {
+              "macro_f1": 0.49087262222630634,
+              "micro_f1": 0.5646430771336665
+            },
+            "global": {
+              "macro_f1": 0.49403289630027786,
+              "micro_f1": 0.5706998724776836
+            },
+            "global+fallback": {
+              "macro_f1": 0.4949840486455616,
+              "micro_f1": 0.5724792233580936
+            },
+            "per_label": {
+              "macro_f1": 0.5324940627455285,
+              "micro_f1": 0.5942730668142205
+            },
+            "per_label+fallback": {
+              "macro_f1": 0.5306877670673452,
+              "micro_f1": 0.5936920222634509
+            }
+          },
+          "peak_vram_mb": 1326.591796875,
+          "peak_rss_mb": 2150.73046875
+        },
+        {
+          "type": "epoch",
+          "epoch": 2,
+          "step": 4071,
+          "epoch_s": 127.4,
+          "val_loss": 0.11438449298767332,
+          "best_mode": "per_label",
+          "val_macro_f1": 0.5361480661468868,
+          "val_micro_f1": 0.6034494896163323,
+          "modes": {
+            "default": {
+              "macro_f1": 0.4972395563257117,
+              "micro_f1": 0.5719704667073088
+            },
+            "default+fallback": {
+              "macro_f1": 0.4968399397444868,
+              "micro_f1": 0.5722956568653899
+            },
+            "global": {
+              "macro_f1": 0.5030580209076035,
+              "micro_f1": 0.5785420560747664
+            },
+            "global+fallback": {
+              "macro_f1": 0.5030001213767925,
+              "micro_f1": 0.5811953245607586
+            },
+            "per_label": {
+              "macro_f1": 0.5361480661468868,
+              "micro_f1": 0.6034494896163323
+            },
+            "per_label+fallback": {
+              "macro_f1": 0.533171430931945,
+              "micro_f1": 0.6024753513740297
+            }
+          },
+          "peak_vram_mb": 1326.591796875,
+          "peak_rss_mb": 2150.73046875
+        }
+      ],
+      "best_dir": "models/transformer/sqrt_weighted/best",
+      "device": "cuda"
+    }
+  ],
+  "smoke": false
+}

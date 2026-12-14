@@ -22,3 +22,17 @@ jobs:
       # Synthetic fixtures only: no dataset download and no full training.
       - run: uv run pytest -q
       - run: uv run karen --version
+
+  transformer:
+    # CPU-only: tiny offline DistilBERT built in the test fixture, no model download, no full training.
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v6
+        with:
+          python-version: "3.11"
+      # CPU torch wheel (same version as uv.lock) instead of the PyPI build that pulls ~3 GB of CUDA libraries.
+      - run: uv sync --locked
+      - run: uv pip install "torch==2.15.0" --index-url https://download.pytorch.org/whl/cpu
+      - run: uv pip install "transformers==5.27.1"
+      - run: uv run --no-sync pytest -q tests/test_transformer.py

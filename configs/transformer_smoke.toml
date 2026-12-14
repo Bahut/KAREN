@@ -1,0 +1,28 @@
+# Smoke test only: tiny subset, a few steps. Not a result; never quote these numbers.
+[experiment]
+kind = "transformer"
+name = "distilbert-smoke"
+pretrained = "distilbert/distilbert-base-cased"
+revision = "6ea81172465e8b0ad3fddeed32b986cdcdcffcf0"
+seed = 0
+device = "auto"
+output_dir = "experiments/smoke"
+model_dir = "models/smoke"
+max_length = 64
+batch_size = 16
+grad_accum = 2
+lr = 2e-5
+epochs = 2
+patience = 2
+max_train_samples = 640
+max_dev_samples = 256
+log_every = 5
+
+[[runs]]
+name = "unweighted"
+class_weighting = "none"
+
+[[runs]]
+name = "sqrt_weighted"
+class_weighting = "sqrt"
+weight_cap = 10.0

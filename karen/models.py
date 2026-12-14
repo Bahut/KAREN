@@ -87,7 +87,10 @@ def best_threshold(scores: np.ndarray, y: np.ndarray) -> tuple[float, float]:
 
 
 def tune_thresholds(S: np.ndarray, Y: np.ndarray, mode: str) -> np.ndarray:
-    """per_label: maximise each label's F1. global: one threshold maximising micro F1."""
+    """per_label: maximise each label's F1. global: one threshold maximising micro F1.
+    default: 0.5 for every label (only meaningful for [0, 1] scores)."""
+    if mode == "default":
+        return np.full(S.shape[1], 0.5)
     if mode == "per_label":
         return np.array([best_threshold(S[:, j], Y[:, j])[0] for j in range(S.shape[1])])
     if mode == "global":

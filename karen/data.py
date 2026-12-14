@@ -8,6 +8,7 @@ Raw data is downloaded on demand and never committed.
 import csv
 import hashlib
 import os
+import unicodedata
 import urllib.request
 from dataclasses import dataclass
 from pathlib import Path
@@ -129,3 +130,14 @@ def binarize(labels: list[list[int]], n_labels: int) -> np.ndarray:
     for i, ys in enumerate(labels):
         Y[i, ys] = 1
     return Y
+
+
+def normalise(text: str) -> str:
+    """Key for duplicate detection: NFKC, casefold, collapsed whitespace."""
+    return " ".join(unicodedata.normalize("NFKC", text).casefold().split())
+
+
+def duplicates_of(reference: list[str], texts: list[str]) -> np.ndarray:
+    """Boolean mask: texts whose normalised form occurs in reference."""
+    ref = {normalise(t) for t in reference}
+    return np.array([normalise(t) in ref for t in texts], dtype=bool)

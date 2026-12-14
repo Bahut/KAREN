@@ -7,7 +7,8 @@ from Karen, Plankton's computer wife in *SpongeBob SquarePants*, and from the qu
 so weird after all?* The long-term goal is a local-first system that estimates emotional signals from text and
 speech and adapts its communication, while staying transparent that it is an AI.
 
-**Status: v0.1.0, a classical machine-learning baseline for multilabel text emotion classification.**
+**Status: v0.2.0, a fine-tuned DistilBERT compared against the v0.1.0 classical baseline for multilabel text
+emotion classification.**
 Everything below that is marked *implemented* exists in this repository and was run; numbers are copied from
 the committed experiment outputs in `experiments/`.
 
@@ -27,11 +28,13 @@ measurements of how a person feels and not a psychological assessment.
 | Dev-set threshold tuning and model selection; single held-out test evaluation | implemented |
 | Metrics, calibration check, bootstrap CIs, opt-in error examples, latency | implemented |
 | CLI: download, inspect, train, evaluate, predict, interactive | implemented |
-| Transformers, speech, multimodal fusion, memory, response generation, styles | planned (v0.2.0+), not started |
+| DistilBERT fine-tuning (fp16, grad accumulation, epoch checkpoints with `--resume`), paired bootstrap vs SVM | implemented (v0.2.0) |
+| CLI: compare, benchmark (CPU/CUDA); diagnostic sentence suite | implemented (v0.2.0) |
+| Speech, multimodal fusion, memory, response generation, styles | planned (v0.3.0+), not started |
 
 ## Installation
 
-Requires Python ≥ 3.11 and [uv](https://docs.astral.sh/uv/). Tested on Fedora 44, Python 3.11.16, CPU only.
+Requires Python ≥ 3.11 and [uv](https://docs.astral.sh/uv/). Tested on Fedora 44, Python 3.11.16; v0.1.0 on CPU, v0.2.0 training on an RTX 4050 (CUDA 13.2).
 
 ```bash
 git clone <repo-url> KAREN && cd KAREN
@@ -206,6 +209,102 @@ Measured on an i7-13650HX (20 threads), 12 GB RAM, CPU only.
 
 The CLI's end-to-end time is dominated by Python start-up and model loading, not inference.
 
+## v0.2.0: DistilBERT
+
+### Setup
+
+`distilbert/distilbert-base-cased` (revision pinned in `configs/transformer.toml`), multilabel head with BCE loss,
+max length 64 tokens (0.035% of train texts truncated), batch 16 x grad accumulation 2, AdamW lr 2e-5, linear
+schedule with 10% warmup, up to 3 epochs, early stopping patience 1, fp16 autocast on CUDA, seed 0. Two runs:
+`unweighted` and `sqrt_weighted` (pos_weight = clip(sqrt(neg/pos), 1, 10) from train only). After each epoch
+per-label or global thresholds, with and without top-1 fallback, are tuned on dev. The selection rule is max dev
+macro F1 over runs x epochs x threshold modes. The test split was read once, after selection.
+
+Hardware: RTX 4050 Laptop GPU (6 GB), NVIDIA driver 620.85.02, PyTorch 2.15.0+cu132, transformers 5.27.1.
+
+```bash
+uv sync --extra transformer
+uv run karen train --config configs/transformer.toml      # ~13 min on the RTX 4050, both runs
+uv run karen evaluate --model transformer --split test --baseline svm --out experiments/v0.2/test_transformer.json
+uv run python scripts/diagnostics.py > experiments/v0.2/diagnostics.md
+uv run karen benchmark --model transformer --device cuda --out experiments/v0.2/bench_transformer_cuda.json
+uv run python scripts/figures_v02.py
+```
+
+### Training (dev, n = 5,426)
+
+| run | epoch | dev loss (unweighted BCE) | dev macro F1 | dev micro F1 |
+|---|---|---|---|---|
+| unweighted | 1 / 2 / 3 | 0.0961 / 0.0879 / 0.0864 | 0.4462 / 0.5041 / 0.5154 | 0.5230 / 0.5942 / 0.5999 |
+| sqrt_weighted | 1 / 2 / 3 | 0.1211 / 0.1191 / 0.1144 | 0.5114 / 0.5325 / **0.5361** | 0.5693 / 0.5943 / 0.6034 |
+
+Selected: `sqrt_weighted`, epoch 3, per-label thresholds. Dev macro F1 still rose at epoch 3 in both runs, so
+3 epochs may be too few; more epochs were not tried. Each epoch took about 2 min; peak allocated VRAM 1.3 GB,
+GPU temperature peaked at 87 °C (`experiments/transformer/gpu_monitor.csv`). Logs:
+`experiments/transformer/<run>/log.jsonl`.
+
+![loss curves](experiments/v0.2/loss_curves.png)
+
+### Held-out test (n = 5,427)
+
+| metric | Linear SVM (v0.1.0) | DistilBERT |
+|---|---|---|
+| macro F1 [95% CI] | 0.4978 [0.470, 0.516] | 0.5076 [0.483, 0.525] |
+| micro F1 [95% CI] | 0.5691 [0.559, 0.578] | 0.5837 [0.574, 0.593] |
+| weighted F1 | 0.5702 | 0.5870 |
+| micro precision / recall | 0.5049 / 0.6521 | 0.5226 / 0.6611 |
+| hamming loss | 0.0411 | 0.0393 |
+| subset accuracy | 0.3433 | 0.3737 |
+| Brier / ECE | n/a (decision scores) | 0.0319 / 0.0452 |
+
+Paired bootstrap (DistilBERT minus SVM, same test examples, `experiments/v0.2/test_transformer.json`):
+
+| subset | macro F1 diff [95% CI] | micro F1 diff [95% CI] |
+|---|---|---|
+| official test (n = 5,427) | +0.0098 [-0.0100, +0.0293] | +0.0146 [+0.0069, +0.0227] |
+| train-duplicate texts removed (n = 5,385) | +0.0091 [-0.0121, +0.0309] | +0.0144 [+0.0067, +0.0221] |
+
+DistilBERT is better on micro F1; the macro F1 difference is not distinguishable from zero. Removing the 42
+test texts that also occur in train lowers both models slightly (DistilBERT macro 0.5033, SVM 0.4942) and
+does not change the comparison. DistilBERT has the higher F1 on 20 of 28 labels. The rarest labels swing most
+and rest on very few test examples: `grief` 0.571 -> 0.222 (6 test examples), `relief` 0.214 -> 0.500 (11).
+
+![test comparison](experiments/v0.2/model_comparison.png)
+![per-label F1](experiments/v0.2/per_label_f1.png)
+![F1 difference vs label frequency](experiments/v0.2/f1_diff_vs_support.png)
+
+### Diagnostic sentences
+
+25 hand-written sentences in `configs/diagnostics.toml` (negation, sarcasm, ambiguity, mixed emotion,
+indirect statements, length, rare labels), written before looking at outputs; all results in
+`experiments/v0.2/diagnostics.md`. Both models read sarcasm literally ("Thanks a lot for ruining my
+weekend." -> gratitude) and miss indirect cues ("I pretend to be happy." -> joy). DistilBERT handles plain
+negation better ("I am not happy." -> disapproval, disappointment; the SVM also predicts joy) but labels "Phew,
+the test results came back negative." as disapproval/disappointment instead of relief. 25 sentences show
+behaviour; they are not a measurement.
+
+### Inference benchmark (dev texts, 200 single-text calls after 20 warm-up, 2,048 texts in batches of 64)
+
+| model / device | single text median (p95) | batch throughput | model size | peak RSS | peak VRAM |
+|---|---|---|---|---|---|
+| SVM / CPU | 13.8 ms (14.5) | 1,735 texts/s | 23.7 MB | 212 MB | n/a |
+| DistilBERT / CPU (14 torch threads) | 29.0 ms (42.5) | 44 texts/s | 252 MB | 1,363 MB | n/a |
+| DistilBERT / RTX 4050 | 5.4 ms (7.3) | 1,157 texts/s | 252 MB | 1,445 MB | 369 MB |
+
+Files: `experiments/v0.2/bench_*.json`. One run each on a laptop, so treat timings as rough. CPU batch
+throughput is below the single-text rate; this was measured, not explained.
+
+### v0.2.0 limitations
+
+- One seed per run and two runs; the dev gap between them (0.021) has no variance estimate.
+- No hyperparameter search beyond class weighting; training stopped at the 3-epoch cap while dev F1 was
+  still rising.
+- Thresholds were tuned on the same dev set used for selection, so dev scores are optimistic.
+- Transformer scores are uncalibrated sigmoid outputs, despite the low ECE.
+- Per-label results for labels with fewer than ~20 test examples are noise-dominated.
+- The checkpoint (252 MB) is git-ignored and must be retrained to reproduce; GPU kernels are not bitwise
+  deterministic.
+
 ## Reproducing
 
 ```bash
@@ -251,8 +350,8 @@ a heuristic.
 
 ## Tests
 
-`uv run pytest` runs 23 tests in about 10 s on a synthetic 900-example fixture. No dataset download or
-full training is needed. GitHub Actions (`.github/workflows/tests.yml`) runs them on Python 3.11–3.13. They cover dataset parsing and rejection of malformed rows, checksum mismatch, id-leakage
+`uv run pytest` runs 33 tests (23 classical, 10 transformer with a tiny offline model) on a synthetic 900-example fixture. No dataset download or
+full training is needed. GitHub Actions (`.github/workflows/tests.yml`) runs them on Python 3.11–3.13; the transformer job installs the CPU-only torch wheel. They cover dataset parsing and rejection of malformed rows, checksum mismatch, id-leakage
 detection, multilabel encoding, both preprocessing modes, train-only vocabulary, sparse feature unions,
 the threshold search against brute force, fallback, metrics and calibration, end-to-end training (beats
 dummy), save/load round-trip, score-type labelling, prediction output and invalid input, and the CLI
@@ -278,10 +377,10 @@ dummy), save/load round-trip, score-type labelling, prediction output and invali
 
 ## Roadmap
 
-v0.2.0 transformer fine-tuning (DistilBERT-class) against these baselines · v0.3.0 speech emotion recognition ·
+v0.2.0 transformer fine-tuning (DistilBERT, done) · v0.3.0 speech emotion recognition ·
 v0.4.0 multimodal fusion · v0.5.0 real-time inference · v0.6.0 user-controlled memory · v0.7.0 response
 generation · v0.8.0 communication styles · v0.9.0 optimisation · v1.0.0 documented research release.
-None of these exist yet.
+Nothing after v0.2.0 exists yet.
 
 ## References
 
