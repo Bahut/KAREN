@@ -1,0 +1,39 @@
+{
+  "classical": {
+    "dummy": {
+      "group": "mfcc",
+      "params": {},
+      "val_macro_f1": 0.04861111111111111
+    },
+    "logreg": {
+      "group": "mfcc_spec_energy",
+      "params": {
+        "C": 1.0
+      },
+      "val_macro_f1": 0.5714038036361017
+    },
+    "svm": {
+      "group": "mfcc_spec_energy",
+      "params": {
+        "C": 10.0,
+        "gamma": 0.003
+      },
+      "val_macro_f1": 0.5531471959323847
+    },
+    "rf": {
+      "group": "mfcc_spec_energy",
+      "params": {
+        "n_estimators": 300,
+        "max_depth": null,
+        "min_samples_leaf": 1
+      },
+      "val_macro_f1": 0.5004964717217236
+    }
+  },
+  "classical_selected": "logreg",
+  "cnn_runs": {
+    "plain": 0.5959461980237114,
+    "augmented": 0.5012996346050097
+  },
+  "cnn_selected": "plain"
+}

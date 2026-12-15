@@ -1,0 +1,3 @@
+t_unix,mem_available_mb,swap_used_mb,psi_some_avg10,proc_rss_mb,gpu_temp_c,gpu_vram_used_mb
+1797245560.9,5197,824,1.1,727,50.86,17.0
+1797245565.9,4446,1391,4.62,2189,53.41,566.0

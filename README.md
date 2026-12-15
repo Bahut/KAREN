@@ -7,13 +7,13 @@ from Karen, Plankton's computer wife in *SpongeBob SquarePants*, and from the qu
 so weird after all?* The long-term goal is a local-first system that estimates emotional signals from text and
 speech and adapts its communication, while staying transparent that it is an AI.
 
-**Status: v0.2.0, a fine-tuned DistilBERT compared against the v0.1.0 classical baseline for multilabel text
-emotion classification.**
+**Status: v0.3.0, speech emotion recognition (CREMA-D, RAVDESS) with handcrafted-feature classifiers and a log-Mel
+CNN, on top of the v0.1.0/v0.2.0 text models.**
 Everything below that is marked *implemented* exists in this repository and was run; numbers are copied from
 the committed experiment outputs in `experiments/`.
 
-Emotion predictions are uncertain estimates of the emotion *expressed in a piece of text*. They are not
-measurements of how a person feels and not a psychological assessment.
+Emotion predictions are uncertain estimates of the emotion *expressed in a piece of text or in the acoustics of
+(mostly acted) speech*. They are not measurements of how a person feels and not a psychological assessment.
 
 ## What exists
 
@@ -30,7 +30,9 @@ measurements of how a person feels and not a psychological assessment.
 | CLI: download, inspect, train, evaluate, predict, interactive | implemented |
 | DistilBERT fine-tuning (fp16, grad accumulation, epoch checkpoints with `--resume`), paired bootstrap vs SVM | implemented (v0.2.0) |
 | CLI: compare, benchmark (CPU/CUDA); diagnostic sentence suite | implemented (v0.2.0) |
-| Speech, multimodal fusion, memory, response generation, styles | planned (v0.3.0+), not started |
+| Speech emotion recognition: DSP pipeline, 4 classical models, log-Mel CNN, speaker-independent splits, RAVDESS external test | implemented (v0.3.0) |
+| CLI: `karen audio ...` (download, prepare, train, evaluate, inspect, predict, compare, record, visualise, benchmark) | implemented (v0.3.0) |
+| Multimodal fusion, memory, response generation, styles | planned (v0.4.0+), not started |
 
 ## Installation
 
@@ -305,6 +307,211 @@ throughput is below the single-text rate; this was measured, not explained.
 - The checkpoint (252 MB) is git-ignored and must be retrained to reproduce; GPU kernels are not bitwise
   deterministic.
 
+## v0.3.0: Speech emotion recognition
+
+Single-label, 6-class speech emotion recognition from audio only. Text and audio results use different tasks and
+metrics (multilabel F1 vs single-label macro F1) and must not be compared with each other.
+
+```bash
+uv sync --extra audio                           # librosa, soundfile, sounddevice (+ torch for the CNN)
+```
+
+### Data (acted speech, not spontaneous emotion)
+
+| | CREMA-D (primary) | RAVDESS speech (external) |
+|---|---|---|
+| source, revision | [GitHub](https://github.com/CheyneyComputerScience/CREMA-D) commit `1658cd34`; audio via the Git LFS media endpoint | [Zenodo 1188976](https://zenodo.org/records/1188976) v1.0.0, `Audio_Speech_Actors_01-24.zip` |
+| integrity | 7,442 / 7,442 files match the sha256 in their LFS pointer | zip md5 `bc696df6...` matches the Zenodo record |
+| licence | ODbL 1.0 (database), DbCL 1.0 (contents) | CC BY-NC-SA 4.0 (non-commercial, share-alike) |
+| files, speakers | 7,442 clips, 91 actors (48 male, 43 female, ages 20-74), 12 sentences | 1,440 clips, 24 actors, 2 sentences x 2 repetitions |
+| format | 16 kHz mono PCM16 | 48 kHz PCM16 (5 stereo files), resampled to 16 kHz |
+| labels | anger, disgust, fear, happiness, neutral, sadness (1,271 each; neutral 1,087) | 8 classes; **calm (192) and surprise (192) excluded**, not remapped; 1,056 clips kept |
+| annotation | actors act the emotion; low/medium/high intensity is given only for sentence IEO (1,365 clips), `unspecified` elsewhere; labels are the intended emotion | actors act with normal/strong intensity; labels are the intended emotion |
+
+Raw audio lives in `data/audio/` (git-ignored). One CREMA-D clip is digitally silent (`1076_MTI_SAD_XX`) and is
+excluded automatically (7,441 usable). Three CREMA-D pairs are byte-identical audio with different labels (same
+speaker, same split). 551 CREMA-D clips contain some clipped samples (21 above 1%), 13 RAVDESS clips do.
+RAVDESS is about 8 dB quieter than CREMA-D (median RMS -40.1 vs -32.9 dBFS), longer (median 3.7 s vs 2.5 s),
+and 62% of its frames sit below -50 dBFS (CREMA-D 0.9%). That is a large recording-condition difference.
+Statistics: `experiments/v0.3/eda/stats.json`; figures in `experiments/v0.3/eda/`.
+
+Citations: Cao, H., Cooper, D. G., Keutmann, M. K., Gur, R. C., Nenkova, A., & Verma, R. (2014). CREMA-D:
+Crowd-sourced Emotional Multimodal Actors Dataset. *IEEE Trans. Affective Computing* 5(4), 377-390.
+Livingstone, S. R., & Russo, F. A. (2018). The Ryerson Audio-Visual Database of Emotional Speech and Song
+(RAVDESS). *PLoS ONE* 13(5), e0196391. https://doi.org/10.1371/journal.pone.0196391
+
+### Speaker-independent split
+
+Whole speakers are assigned to a split (seeded, stratified by sex), never individual recordings:
+
+| split | speakers | utterances | female / male speakers |
+|---|---|---|---|
+| train | 65 | 5,316 (5,315 usable) | 31 / 34 |
+| validation | 13 | 1,066 | 6 / 7 |
+| test | 13 | 1,060 | 6 / 7 |
+
+A test asserts that no speaker appears in two splits. Manifests: `experiments/v0.3/splits/`. Feature scaling and
+CNN normalisation are fitted on training clips only, augmentation touches training clips only, and the test split
+and RAVDESS are read once, after selection was written to `experiments/v0.3/frozen_selection.json`.
+**Limitation:** all 12 scripted sentences occur in every split, so the text content is shared between train and
+test. The sentence is not a label cue (each sentence is read in every emotion), but sentence-level accuracy
+varies (0.42 to 0.63 for LogReg), see `evaluation.json`.
+
+### DSP configuration
+
+16 kHz mono, Hann window of 25 ms (400 samples), hop 10 ms (160), FFT 512 (31.25 Hz bins), 64 Mel bands
+0-8 kHz, 20 MFCC, delta and delta-delta (width 9), RMS, zero-crossing rate, spectral centroid / bandwidth /
+roll-off (85%), and pYIN pitch (65-500 Hz, voiced frames only). 16 kHz covers CREMA-D natively and loses nothing
+below 8 kHz from RAVDESS. 25/10 ms is the usual quasi-stationary speech frame. No per-clip loudness
+normalisation, because level separates emotions in this data (mean RMS: anger -22.8 dBFS, sadness -38.3 dBFS).
+Invalid input (empty, unreadable, too short, non-finite, digitally silent, unsupported format) raises a clear
+error. Clips are capped at 6 s (none exceed 5.3 s). The `karen/audio/dsp_reference.py` NumPy versions of the DFT,
+FFT, STFT, Mel filter bank and MFCC match librosa (tests and `scripts/dsp_tutorial.py`, which also prints the
+numerical differences). They are for teaching and are not used for inference.
+
+### Models and selection (validation macro F1)
+
+Features are extracted once per corpus into a local cache (`experiments/v0.3/cache/`, 543 MB, git-ignored).
+Classical models use utterance statistics (mean, std, max) of the frame tracks: 3 nested feature groups
+(MFCC 40-d; + deltas 120-d; + spectral, energy, pitch 139-d), standardised on train only. 45 configurations
+(`experiments/v0.3/classical_selection.json`). The CNN (242,150 parameters) has 4 conv blocks with batch norm and ReLU, frequency
+mean-pooling and masked mean+max pooling over time, trained on log-Mel with cross-entropy, AdamW, one-cycle
+learning rate, 40 epochs, batch 4 x accumulation 8, seed 0; best epoch by validation macro F1.
+The augmented run adds gain (+-3 dB), time shift, noise at 20-40 dB SNR and SpecAugment masks to training clips.
+
+| model (best config) | feature group | val macro F1 |
+|---|---|---|
+| dummy (prior) | MFCC | 0.0486 |
+| **logistic regression, C=1 (selected classical)** | MFCC + spectral + energy + pitch | **0.5714** |
+| SVM RBF, C=10, gamma=0.003 | same | 0.5531 |
+| random forest, 300 trees | same | 0.5005 |
+| **CNN plain (selected CNN)**, epoch 36 | log-Mel | **0.5959** |
+| CNN augmented, epoch 38 | log-Mel | 0.5013 |
+
+Adding deltas and then spectral/energy/pitch features raised LogReg validation macro F1 from 0.508 to 0.536 to
+0.571 (`classical_feature_groups.png`). The augmented CNN's validation F1 was still rising slowly at epoch 40 (0.44 at epoch 30, 0.50 at epoch 40), so it
+may be under-trained; the augmentation strengths were not tuned. Both runs used one seed.
+
+### Held-out test results (CREMA-D, 13 unseen speakers, 1,060 clips)
+
+95% CIs come from 1,000 speaker-level bootstrap resamples (13 speakers, so intervals are wide).
+
+| model | accuracy | macro F1 [95% CI] | weighted F1 | UAR |
+|---|---|---|---|---|
+| dummy | 0.171 | 0.049 | 0.050 | 0.167 |
+| LogReg (selected classical) | 0.556 | 0.554 [0.510, 0.596] | 0.554 | 0.555 |
+| SVM | 0.549 | 0.546 [0.502, 0.590] | 0.547 | 0.549 |
+| random forest | 0.526 | 0.514 [0.470, 0.559] | 0.513 | 0.531 |
+| **CNN plain (selected CNN)** | **0.599** | **0.593 [0.531, 0.654]** | 0.591 | 0.603 |
+| CNN augmented | 0.517 | 0.508 [0.459, 0.555] | 0.507 | 0.519 |
+
+Paired speaker-level bootstrap on identical clips, CNN plain minus LogReg: macro F1 +0.039 [+0.009, +0.076],
+accuracy +0.043 [+0.014, +0.078], UAR +0.048 [+0.019, +0.083]. The CNN is better on held-out CREMA-D speakers,
+modestly, and the interval is close to zero for macro F1. Per-class F1 (CNN / LogReg): anger 0.76 / 0.75,
+disgust 0.55 / 0.56, fear 0.45 / 0.48, happiness 0.51 / 0.46, neutral 0.66 / 0.52, sadness 0.61 / 0.55
+(`per_class_f1.png`). Fear is the weakest class and is mostly confused with sadness (52 of 181 CNN test clips)
+and happiness; disgust is confused with sadness and neutral.
+
+![test comparison](experiments/v0.3/figures/test_comparison.png)
+![confusion matrices](experiments/v0.3/figures/confusion_matrices.png)
+
+### External test (RAVDESS, 24 speakers, 1,056 clips, 6 shared classes)
+
+| model | accuracy | macro F1 [95% CI] | UAR |
+|---|---|---|---|
+| dummy | 0.182 | 0.051 | 0.167 |
+| LogReg | 0.282 | 0.229 [0.194, 0.257] | 0.260 |
+| SVM | 0.313 | 0.253 [0.227, 0.281] | 0.288 |
+| random forest | 0.362 | 0.326 [0.296, 0.356] | 0.336 |
+| CNN plain | 0.224 | 0.124 [0.086, 0.163] | 0.206 |
+| CNN augmented | 0.298 | 0.254 [0.225, 0.278] | 0.289 |
+
+Chance for 6 balanced classes is about 0.17. Every model loses most of its accuracy. The CNN that wins on
+CREMA-D is the worst real model on RAVDESS: it labels 847 of 1,056 clips as `fear` (anger 3 of 192 correct,
+neutral 0 of 96). Paired difference CNN plain minus LogReg: macro F1 -0.106 [-0.144, -0.064], accuracy -0.058
+[-0.091, -0.023]. LogReg instead sends most clips to `sadness`. The augmented CNN loses less (0.508 -> 0.254)
+than the plain one (0.593 -> 0.124), which is consistent with, but does not prove, that augmentation helps
+robustness. The random forest was best on RAVDESS, but it was not the selected model and was not chosen using
+RAVDESS, so that ranking is exploratory.
+
+Probable causes, not tested separately here: the loudness and silence differences above (CNN input keeps absolute
+level), different recording chains and actors, different sentences and elicitation, and label alignment (the
+two corpora define the same words with different acting instructions). Only the six shared classes are scored.
+
+![internal vs external](experiments/v0.3/figures/internal_vs_external.png)
+
+### Resources (CPU only; no CUDA was used for v0.3.0 results)
+
+A system freeze during the first extraction attempt (six worker processes that each imported torch) was followed by
+a single `NVRM: Out of memory [NV_ERR_NO_MEMORY]` kernel line; the same line reappeared during a short CUDA smoke
+test, so GPU use was stopped. The cause of the freeze is not established. v0.3.0 therefore used a low-resource
+profile: one in-process extraction worker with shard-resumable memory-mapped caching, at most 2 BLAS/OpenMP
+threads, low priority, batch 4 x accumulation 8, memory/pressure/CPU-temperature guards logging to
+`experiments/v0.3/resources_*.csv`, and `CUDA_VISIBLE_DEVICES=""`. Observed: minimum available memory 3.1 GB during CNN
+training, peak process RSS 1.8 GB, memory pressure at most about 3%, CPU package at most 71 °C (stop limit 92 °C).
+The only GPU use was a 2-epoch smoke test (peak 267 MB allocated, 53.7 °C, thermal policy pause 78 / stop 83 °C).
+
+| | value |
+|---|---|
+| Feature extraction | CREMA-D 1,174 s (first run, 6 workers, before the low-resource profile); RAVDESS 1,193 s (one process); 0.82-0.94 s per clip (mostly pYIN) |
+| Classical selection (45 configs, 2 threads) | 305 s |
+| CNN training, 40 epochs, 2 CPU threads | plain 6,193 s; augmented 5,883 s (resumed across a shutdown) |
+| Model size | LogReg 0.01 MB, SVM 2.9 MB, RF 13.7 MB, CNN 0.94 MB (242,150 params) |
+
+Warm single-clip inference on 100 held-out CREMA-D clips (mean 2.59 s of audio, 10 warm-up clips, model load
+timed separately; `experiments/v0.3/bench_cpu.json`):
+
+| model | features (median ms) | inference | end-to-end | real-time factor | cold load |
+|---|---|---|---|---|---|
+| LogReg | 720 | 1.0 ms | 721 ms | 0.287 | 3 ms |
+| SVM | 752 | 5.1 ms | 757 ms | 0.306 | 43 ms |
+| RF | 733 | 99 ms | 842 ms | 0.345 | 823 ms |
+| CNN | 4.6 | 13.8 ms | 18.5 ms | 0.0075 | 39 ms |
+
+The classical path is dominated by pYIN pitch tracking. Audio decoding took a median 1.8 ms. Benchmark process
+peak RSS 948 MB (process-specific, not system-wide). GPU inference was not benchmarked.
+
+### Audio CLI
+
+```bash
+uv run --extra audio karen audio download                  # CREMA-D + RAVDESS, checksum-verified
+uv run --extra audio karen audio prepare                   # manifests, validation, speaker split
+uv run --extra audio karen audio train --stage classical   # features + selection (CPU)
+uv run --extra audio karen audio train --stage cnn --train-device cpu [--resume]
+uv run --extra audio karen audio evaluate                  # frozen test + external evaluation
+uv run --extra audio karen audio inspect recording.wav
+uv run --extra audio karen audio predict recording.wav --model cnn      # or svm, logreg, rf
+uv run --extra audio karen audio compare recording.wav --models logreg cnn
+uv run --extra audio karen audio visualise recording.wav --out viz.png
+uv run --extra audio karen audio benchmark --out experiments/v0.3/bench_cpu.json
+uv run --extra audio karen audio record --duration 5 --model cnn   # explicit, one bounded capture, nothing saved
+```
+
+The first prediction in a fresh process also pays librosa/numba start-up cost (about 1.6 s of feature time for the CNN
+versus 4.6 ms warmed), so the benchmark numbers apply to a long-running process.
+
+`predict` prints original and processing sampling rate, duration, label, per-class scores (softmax or Platt-scaled
+scores, uncalibrated), a heuristic uncertainty flag, model version, decode / feature / inference latency and
+device (CPU by default; `--device cuda` is opt-in). Recording needs an explicit command, is capped at 30 s,
+processes audio locally and saves nothing unless `--save` is given. It never runs in tests; they inject a fake
+device. `scripts/mic_test.sh` is a one-shot check for the owner to run (functionality verified live on 2026-12-15).
+Classical model files are pickles, so only load ones you trust. CNN weights are a torch state dict loaded with
+`weights_only=True`.
+
+### v0.3.0 limitations
+
+- Acted speech with prescribed sentences, not spontaneous emotion; the models estimate acted emotional
+  acoustics and say nothing about how a speaker feels.
+- Only 13 test speakers, so intervals are wide; single seed per model; CNN hyperparameters were not searched.
+- External generalisation is poor (best model 0.33 macro F1 on RAVDESS) and the cause was not isolated.
+- The 12 sentences are shared across splits; three byte-identical CREMA-D pairs carry different labels.
+- Labels are actors' intended emotions (CREMA-D also has crowd ratings, not used here).
+- CNN scores are softmax outputs, not calibrated probabilities; the uncertainty flag is a fixed heuristic.
+- The live microphone path was verified once by the owner (5 s, 16 kHz, CNN on CPU: the pipeline ran end to end,
+  predicted `fear` with top softmax score 0.564, not flagged uncertain). That run had no ground-truth label, so it says
+  nothing about accuracy; a flat top score of 0.56 is also not a calibrated probability. CI uses a simulated device.
+- No GPU training or inference results (stopped after a driver memory error); training time is CPU time.
+
 ## Reproducing
 
 ```bash
@@ -317,6 +524,18 @@ uv run karen train --config configs/refine.toml     # ~5 min, C-range check
 uv run python scripts/summarize_dev.py     # dev tables
 uv run karen evaluate --model models/baseline/svm.joblib --split test --out experiments/baseline/test_svm.json
 uv run pytest
+```
+
+v0.3.0 (audio) reproduction, CPU only:
+
+```bash
+uv sync --extra audio && export CUDA_VISIBLE_DEVICES="" OMP_NUM_THREADS=2
+uv run --extra audio karen audio download && uv run --extra audio karen audio prepare
+uv run --extra audio karen audio train --stage classical             # extracts features first (~2 h, one process)
+uv run --extra audio karen audio train --stage cnn --train-device cpu  # ~3.4 h for both runs
+uv run --extra audio karen audio evaluate
+uv run --extra audio python scripts/audio_eda.py && uv run --extra audio python scripts/figures_v03.py
+uv run --extra audio python scripts/dsp_tutorial.py
 ```
 
 Seeds are fixed (`seed = 0`). liblinear and the threshold search are deterministic, and a rerun of the
@@ -350,7 +569,7 @@ a heuristic.
 
 ## Tests
 
-`uv run pytest` runs 33 tests (23 classical, 10 transformer with a tiny offline model) on a synthetic 900-example fixture. No dataset download or
+`uv run --extra transformer --extra audio pytest` runs 77 tests (23 classical, 10 transformer with a tiny offline model, 44 audio with generated sounds) on a synthetic 900-example fixture. No dataset download or
 full training is needed. GitHub Actions (`.github/workflows/tests.yml`) runs them on Python 3.11–3.13; the transformer job installs the CPU-only torch wheel. They cover dataset parsing and rejection of malformed rows, checksum mismatch, id-leakage
 detection, multilabel encoding, both preprocessing modes, train-only vocabulary, sparse feature unions,
 the threshold search against brute force, fallback, metrics and calibration, end-to-end training (beats
@@ -377,10 +596,10 @@ dummy), save/load round-trip, score-type labelling, prediction output and invali
 
 ## Roadmap
 
-v0.2.0 transformer fine-tuning (DistilBERT, done) · v0.3.0 speech emotion recognition ·
+v0.2.0 transformer fine-tuning (DistilBERT, done) · v0.3.0 speech emotion recognition (done) ·
 v0.4.0 multimodal fusion · v0.5.0 real-time inference · v0.6.0 user-controlled memory · v0.7.0 response
 generation · v0.8.0 communication styles · v0.9.0 optimisation · v1.0.0 documented research release.
-Nothing after v0.2.0 exists yet.
+Nothing after v0.3.0 exists yet.
 
 ## References
 
@@ -395,5 +614,5 @@ Nothing after v0.2.0 exists yet.
 
 ## Licence
 
-Code: MIT (see `LICENSE`). Data: GoEmotions by Demszky et al. (Google Research), not included in this
-repository and fetched from its source. See the dataset licence note above. If you use the data, cite the paper.
+Code: MIT (see `LICENSE`). Data: GoEmotions (Demszky et al.), CREMA-D (ODbL/DbCL) and RAVDESS (CC BY-NC-SA 4.0)
+are not included and are fetched from their sources; see the licence notes above. If you use the data, cite the papers.

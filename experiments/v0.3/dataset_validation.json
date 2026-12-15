@@ -1,0 +1,140 @@
+{
+  "cremad": {
+    "files": 7442,
+    "speakers": 91,
+    "emotions": {
+      "anger": 1271,
+      "disgust": 1271,
+      "fear": 1271,
+      "happiness": 1271,
+      "neutral": 1087,
+      "sadness": 1271
+    },
+    "byte_identical_groups": 3
+  },
+  "ravdess": {
+    "files": 1440,
+    "speakers": 24,
+    "emotions": {
+      "anger": 192,
+      "calm": 192,
+      "disgust": 192,
+      "fear": 192,
+      "happiness": 192,
+      "neutral": 96,
+      "sadness": 192,
+      "surprise": 192
+    },
+    "byte_identical_groups": 1
+  },
+  "ravdess_shared": {
+    "kept": 1056,
+    "excluded": {
+      "calm": 192,
+      "surprise": 192
+    },
+    "label_map": {
+      "neutral": "neutral",
+      "happiness": "happiness",
+      "sadness": "sadness",
+      "anger": "anger",
+      "fear": "fear",
+      "disgust": "disgust"
+    },
+    "excluded_reason": "calm and surprise have no CREMA-D class; they are dropped, not remapped"
+  },
+  "split": {
+    "train": {
+      "speakers": 65,
+      "utterances": 5316,
+      "sex": {
+        "Female": 31,
+        "Male": 34
+      },
+      "classes": {
+        "anger": 908,
+        "disgust": 908,
+        "fear": 908,
+        "happiness": 908,
+        "neutral": 776,
+        "sadness": 908
+      }
+    },
+    "val": {
+      "speakers": 13,
+      "utterances": 1066,
+      "sex": {
+        "Female": 6,
+        "Male": 7
+      },
+      "classes": {
+        "anger": 182,
+        "disgust": 182,
+        "fear": 182,
+        "happiness": 182,
+        "neutral": 156,
+        "sadness": 182
+      }
+    },
+    "test": {
+      "speakers": 13,
+      "utterances": 1060,
+      "sex": {
+        "Female": 6,
+        "Male": 7
+      },
+      "classes": {
+        "anger": 181,
+        "disgust": 181,
+        "fear": 181,
+        "happiness": 181,
+        "neutral": 155,
+        "sadness": 181
+      }
+    }
+  },
+  "sentences_per_split": {
+    "train": [
+      "DFA",
+      "IEO",
+      "IOM",
+      "ITH",
+      "ITS",
+      "IWL",
+      "IWW",
+      "MTI",
+      "TAI",
+      "TIE",
+      "TSI",
+      "WSI"
+    ],
+    "val": [
+      "DFA",
+      "IEO",
+      "IOM",
+      "ITH",
+      "ITS",
+      "IWL",
+      "IWW",
+      "MTI",
+      "TAI",
+      "TIE",
+      "TSI",
+      "WSI"
+    ],
+    "test": [
+      "DFA",
+      "IEO",
+      "IOM",
+      "ITH",
+      "ITS",
+      "IWL",
+      "IWW",
+      "MTI",
+      "TAI",
+      "TIE",
+      "TSI",
+      "WSI"
+    ]
+  }
+}

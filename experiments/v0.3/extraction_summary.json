@@ -1,0 +1,29 @@
+{
+  "cremad": {
+    "invalid": {
+      "1076_MTI_SAD_XX": "recording is digitally silent (all samples are zero)"
+    },
+    "n_ok": 7441,
+    "timing": {
+      "wall_s": 1174.4,
+      "n_jobs": 6,
+      "n": 7442,
+      "decode_ms_mean": 3.512096441474391,
+      "feature_ms_mean": 936.8291189454371
+    },
+    "cache": "experiments/v0.3/cache/cremad_b528ad070508f611.npz",
+    "cache_mb": 242.9
+  },
+  "ravdess": {
+    "invalid": {},
+    "n_ok": 1440,
+    "timing": {
+      "wall_s": 1193.3,
+      "n": 1440,
+      "decode_ms_mean": 11.224423070833348,
+      "feature_ms_mean": 817.3810704340241
+    },
+    "cache": "experiments/v0.3/cache/ravdess_72d0603887108090.npz",
+    "cache_mb": 2.3
+  }
+}

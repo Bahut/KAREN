@@ -1,7 +1,7 @@
 [project]
 name = "karen"
-version = "0.2.0"
-description = "KAREN: Knowledge-Aware Responsive Emotional Network. Multilabel text emotion classification on GoEmotions (classical baselines and DistilBERT)."
+version = "0.3.0"
+description = "KAREN: Knowledge-Aware Responsive Emotional Network. Multilabel text emotion classification on GoEmotions (classical baselines and DistilBERT) and speech emotion recognition (CREMA-D, RAVDESS)."
 readme = "README.md"
 license = "MIT"
 requires-python = ">=3.11"
@@ -19,6 +19,13 @@ karen = "karen.cli:main"
 transformer = [
     "torch>=2.15.0",
     "transformers>=5.27.1",
+]
+
+audio = [
+    "torch>=2.15.0",
+    "librosa>=0.11",
+    "soundfile>=0.13",
+    "sounddevice>=0.5",
 ]
 
 [dependency-groups]

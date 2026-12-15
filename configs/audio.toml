@@ -1,0 +1,61 @@
+# KAREN v0.3.0 speech emotion recognition. Selection metric: validation macro F1. Test and RAVDESS are read only
+# by the evaluate stage after selection is frozen.
+[experiment]
+name = "v0.3"
+seed = 0
+data_dir = "data/audio"
+output_dir = "experiments/v0.3"
+model_dir = "models/audio"
+
+[split]  # speaker-independent; speakers are stratified by sex
+fractions = [0.70, 0.15, 0.15]
+seed = 0
+
+[dsp]
+sr = 16000
+n_fft = 512
+win_length = 400   # 25 ms
+hop_length = 160   # 10 ms
+n_mels = 64
+n_mfcc = 20
+fmin = 0.0
+fmax = 8000.0
+
+[features]
+pitch = true
+n_jobs = 1  # in-process, no worker processes (a 6-worker run preceded a system freeze)
+
+[resources]  # low-resource profile: BLAS/OpenMP/numba threads, host-memory guard (read-only /proc checks)
+threads = 2
+min_available_mb = 1200   # stop if MemAvailable falls below this
+max_psi_some = 20.0       # stop if memory stall share (PSI some avg10, %) exceeds this
+interval_s = 5.0
+max_cpu_c = 92.0         # stop after 3 consecutive readings >= this CPU package temperature
+
+[classical]
+groups = ["mfcc", "mfcc_delta", "mfcc_spec_energy"]
+models = ["dummy", "logreg", "svm", "rf"]
+
+[thermal]  # degrees C; pause + cool down at pause_c, checkpoint and stop at stop_c
+pause_c = 78.0
+resume_c = 70.0
+stop_c = 83.0
+
+[cnn]
+epochs = 40
+batch_size = 4       # micro-batch
+grad_accum = 8       # optimiser step every 8 micro-batches (effective batch 32)
+vram_fraction = 0.5  # cap this process's CUDA allocator at 50% of VRAM
+lr = 2e-3
+weight_decay = 1e-2
+patience = 8
+class_weighting = "none"
+label_smoothing = 0.0
+amp = true
+
+[[cnn.runs]]
+name = "plain"
+
+[[cnn.runs]]
+name = "augmented"
+augment = { gain_db = 3.0, shift_frames = 10, snr_db = [20.0, 40.0], specaugment = true, t_masks = 2, t_width = 20, f_masks = 2, f_width = 8 }

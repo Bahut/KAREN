@@ -243,7 +243,7 @@ def cmd_benchmark(a):
 
 
 def main(argv=None):
-    p = argparse.ArgumentParser(prog="karen", description="KAREN: text emotion classification (classical and transformer models)")
+    p = argparse.ArgumentParser(prog="karen", description="KAREN: text and speech emotion recognition")
     p.add_argument("--version", action="version", version=f"karen {__version__}")
     sub = p.add_subparsers(dest="cmd", required=True)
 
@@ -299,10 +299,13 @@ def main(argv=None):
         sp.add_argument("--device", default="auto", choices=["auto", "cpu", "cuda"],
                         help="transformer models only; classical models always run on CPU")
 
+    from karen.audio import cli as audio_cli  # light: heavy audio imports are deferred inside its commands
+    audio_cli.register(sub)
+
     a = p.parse_args(argv)
     try:
         a.fn(a)
-    except (FileNotFoundError, ValueError, RuntimeError, TypeError) as exc:
+    except (FileNotFoundError, ValueError, RuntimeError, TypeError, KeyboardInterrupt) as exc:
         sys.exit(f"error: {exc}")
 
 

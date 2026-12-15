@@ -1,0 +1,100 @@
+{
+  "n": 100,
+  "warmup": 10,
+  "cpu_threads": 20,
+  "dsp": {
+    "sr": 16000,
+    "n_fft": 512,
+    "win_length": 400,
+    "hop_length": 160,
+    "n_mels": 64,
+    "n_mfcc": 20,
+    "fmin": 0.0,
+    "fmax": 8000.0,
+    "window": "hann",
+    "db_floor": -100.0
+  },
+  "cuda_measured": false,
+  "note": "latency is warmed, single-clip, in-process; load time is reported separately",
+  "audio_seconds_mean": 2.588,
+  "decode_ms": {
+    "median": 0.619,
+    "p95": 1.152
+  },
+  "models": {
+    "logreg_cpu": {
+      "model_size_mb": 0.01,
+      "load_ms_cold": 3.0,
+      "feature_ms": {
+        "median": 720.232,
+        "p95": 1040.963
+      },
+      "inference_ms": {
+        "median": 0.965,
+        "p95": 1.241
+      },
+      "end_to_end_ms": {
+        "median": 721.255,
+        "p95": 1042.204
+      },
+      "real_time_factor": 0.2868,
+      "process_peak_rss_mb_so_far": 797.1
+    },
+    "svm_cpu": {
+      "model_size_mb": 2.9,
+      "load_ms_cold": 43.0,
+      "feature_ms": {
+        "median": 751.939,
+        "p95": 1076.694
+      },
+      "inference_ms": {
+        "median": 5.079,
+        "p95": 8.339
+      },
+      "end_to_end_ms": {
+        "median": 756.656,
+        "p95": 1082.866
+      },
+      "real_time_factor": 0.3061,
+      "process_peak_rss_mb_so_far": 802.9
+    },
+    "rf_cpu": {
+      "model_size_mb": 13.7,
+      "load_ms_cold": 822.5,
+      "feature_ms": {
+        "median": 732.803,
+        "p95": 1233.074
+      },
+      "inference_ms": {
+        "median": 99.321,
+        "p95": 148.499
+      },
+      "end_to_end_ms": {
+        "median": 841.843,
+        "p95": 1379.824
+      },
+      "real_time_factor": 0.3453,
+      "process_peak_rss_mb_so_far": 949.4
+    },
+    "cnn_cpu": {
+      "model_size_mb": 0.94,
+      "load_ms_cold": 38.5,
+      "feature_ms": {
+        "median": 4.592,
+        "p95": 6.2
+      },
+      "inference_ms": {
+        "median": 13.767,
+        "p95": 21.943
+      },
+      "end_to_end_ms": {
+        "median": 18.466,
+        "p95": 27.812
+      },
+      "real_time_factor": 0.0075,
+      "process_peak_rss_mb_so_far": 949.4
+    }
+  },
+  "gpu_max_temp_c": null,
+  "process_peak_rss_mb": 949.4
+}

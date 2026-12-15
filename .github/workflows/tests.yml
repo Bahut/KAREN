@@ -36,3 +36,16 @@ jobs:
       - run: uv pip install "torch==2.15.0" --index-url https://download.pytorch.org/whl/cpu
       - run: uv pip install "transformers==5.27.1"
       - run: uv run --no-sync pytest -q tests/test_transformer.py
+
+  audio:
+    # CPU-only: synthetic audio fixtures, no dataset download, GPU, microphone or model download.
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v6
+        with:
+          python-version: "3.11"
+      - run: uv sync --locked
+      - run: uv pip install "torch==2.15.0" --index-url https://download.pytorch.org/whl/cpu
+      - run: uv pip install "librosa==0.11.0" "soundfile==0.14.0"
+      - run: uv run --no-sync pytest -q tests/test_audio.py

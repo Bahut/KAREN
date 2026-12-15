@@ -1,0 +1,251 @@
+{
+  "cremad": {
+    "validation": {
+      "files": 7442,
+      "speakers": 91,
+      "emotions": {
+        "anger": 1271,
+        "disgust": 1271,
+        "fear": 1271,
+        "happiness": 1271,
+        "neutral": 1087,
+        "sadness": 1271
+      },
+      "byte_identical_groups": 3
+    },
+    "headers": {
+      "sample_rates": {
+        "16000": 7442
+      },
+      "channels": {
+        "1": 7442
+      },
+      "subtypes": {
+        "PCM_16": 7442
+      },
+      "formats": {
+        "WAV": 7442
+      }
+    },
+    "n_decoded": 7441,
+    "n_invalid": 1,
+    "invalid": {
+      "1076_MTI_SAD_XX": "recording is digitally silent (all samples are zero)"
+    },
+    "duration_s": {
+      "min": 1.2679,
+      "p5": 1.8352,
+      "median": 2.5025,
+      "p95": 3.4701,
+      "max": 5.005,
+      "mean": 2.5428775970971644
+    },
+    "rms_dbfs": {
+      "min": -48.541535403991446,
+      "p5": -41.66962564253693,
+      "median": -32.89622177999752,
+      "p95": -17.684085368037575,
+      "max": -10.356398657787594,
+      "mean": -31.61838486449645
+    },
+    "peak": {
+      "min": 0.02313232421875,
+      "p5": 0.05731201171875,
+      "median": 0.198150634765625,
+      "p95": 1.0,
+      "max": 1.0,
+      "mean": 0.3134338518349558
+    },
+    "silence_fraction": {
+      "min": 0.0,
+      "p5": 0.0,
+      "median": 0.00904977375565611,
+      "p95": 0.10572687224669604,
+      "max": 0.5830618892508144,
+      "mean": 0.023790529246252367
+    },
+    "clipped_fraction": {
+      "min": 0.0,
+      "p5": 0.0,
+      "median": 0.0,
+      "p95": 0.0002838087129274869,
+      "max": 0.02163360067539046,
+      "mean": 0.00014663258407621171
+    },
+    "files_with_any_clipping": 551,
+    "files_clipped_over_1pct": 21,
+    "files_over_80pct_silent_frames": 0,
+    "longer_than_6s": 0,
+    "dc_offset_abs_max": 0.0006332903867587447,
+    "per_emotion": {
+      "anger": {
+        "n": 1271,
+        "duration_s_mean": 2.584387883556255,
+        "rms_dbfs_mean": -22.796123575907547
+      },
+      "disgust": {
+        "n": 1271,
+        "duration_s_mean": 2.778293705743509,
+        "rms_dbfs_mean": -33.87650946403066
+      },
+      "fear": {
+        "n": 1271,
+        "duration_s_mean": 2.512273642800944,
+        "rms_dbfs_mean": -31.925996374207124
+      },
+      "happiness": {
+        "n": 1271,
+        "duration_s_mean": 2.3420025177025963,
+        "rms_dbfs_mean": -28.930098565025425
+      },
+      "neutral": {
+        "n": 1087,
+        "duration_s_mean": 2.4308067157313706,
+        "rms_dbfs_mean": -34.32789010977002
+      },
+      "sadness": {
+        "n": 1270,
+        "duration_s_mean": 2.5933165354330705,
+        "rms_dbfs_mean": -38.25115902824569
+      }
+    },
+    "demographics": {
+      "sex": {
+        "Male": 48,
+        "Female": 43
+      },
+      "age_range": [
+        20,
+        74
+      ]
+    },
+    "intensity": {
+      "unspecified": 6077,
+      "high": 455,
+      "low": 455,
+      "medium": 455
+    }
+  },
+  "ravdess": {
+    "validation": {
+      "files": 1440,
+      "speakers": 24,
+      "emotions": {
+        "anger": 192,
+        "calm": 192,
+        "disgust": 192,
+        "fear": 192,
+        "happiness": 192,
+        "neutral": 96,
+        "sadness": 192,
+        "surprise": 192
+      },
+      "byte_identical_groups": 1
+    },
+    "headers": {
+      "sample_rates": {
+        "48000": 1440
+      },
+      "channels": {
+        "1": 1435,
+        "2": 5
+      },
+      "subtypes": {
+        "PCM_16": 1440
+      },
+      "formats": {
+        "WAV": 1440
+      }
+    },
+    "n_decoded": 1440,
+    "n_invalid": 0,
+    "invalid": {},
+    "duration_s": {
+      "min": 2.9363,
+      "p5": 3.2033,
+      "median": 3.6704,
+      "p95": 4.305969999999998,
+      "max": 5.2719,
+      "mean": 3.7006872916666667
+    },
+    "rms_dbfs": {
+      "min": -63.74754063308985,
+      "p5": -54.17505228824975,
+      "median": -40.14053811257,
+      "p95": -23.245341379949892,
+      "max": -16.369357549751065,
+      "mean": -39.777732482825854
+    },
+    "peak": {
+      "min": 0.004549514967948198,
+      "p5": 0.017888825852423906,
+      "median": 0.09698758646845818,
+      "p95": 0.6847553849220274,
+      "max": 1.0524234771728516,
+      "mean": 0.17484406729571572
+    },
+    "silence_fraction": {
+      "min": 0.29607250755287007,
+      "p5": 0.48221036907783416,
+      "median": 0.6198490868729829,
+      "p95": 0.8869844914226304,
+      "max": 1.0,
+      "mean": 0.6381670004779658
+    },
+    "clipped_fraction": {
+      "min": 0.0,
+      "p5": 0.0,
+      "median": 0.0,
+      "p95": 0.0,
+      "max": 9.945795414988313e-05,
+      "mean": 3.292015785763522e-07
+    },
+    "files_with_any_clipping": 13,
+    "files_clipped_over_1pct": 0,
+    "files_over_80pct_silent_frames": 131,
+    "longer_than_6s": 0,
+    "dc_offset_abs_max": 0.0009435514803044498,
+    "per_emotion": {
+      "anger": {
+        "n": 192,
+        "duration_s_mean": 3.871423958333333,
+        "rms_dbfs_mean": -30.097126344237306
+      },
+      "calm": {
+        "n": 192,
+        "duration_s_mean": 3.7958276041666665,
+        "rms_dbfs_mean": -49.14598851991129
+      },
+      "disgust": {
+        "n": 192,
+        "duration_s_mean": 3.941810416666667,
+        "rms_dbfs_mean": -41.424798402427605
+      },
+      "fear": {
+        "n": 192,
+        "duration_s_mean": 3.5742578125000004,
+        "rms_dbfs_mean": -34.9362021483439
+      },
+      "happiness": {
+        "n": 192,
+        "duration_s_mean": 3.6382015625000004,
+        "rms_dbfs_mean": -36.21811131348603
+      },
+      "neutral": {
+        "n": 96,
+        "duration_s_mean": 3.503175,
+        "rms_dbfs_mean": -46.58664843717357
+      },
+      "sadness": {
+        "n": 192,
+        "duration_s_mean": 3.6945130208333334,
+        "rms_dbfs_mean": -44.474636739488496
+      },
+      "surprise": {
+        "n": 192,
+        "duration_s_mean": 3.4875328124999996,
+        "rms_dbfs_mean": -38.742805934712486
+      }
+    }
+  }
+}

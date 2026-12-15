@@ -1,0 +1,46 @@
+mfcc              dummy   {}                                                      val macro F1 0.0486
+mfcc              logreg  {'C': 0.01}                                             val macro F1 0.4886
+mfcc              logreg  {'C': 0.1}                                              val macro F1 0.5001
+mfcc              logreg  {'C': 1.0}                                              val macro F1 0.5076
+mfcc              logreg  {'C': 10.0}                                             val macro F1 0.5076
+mfcc              svm     {'C': 1.0, 'gamma': 'scale'}                            val macro F1 0.5222
+mfcc              svm     {'C': 1.0, 'gamma': 0.003}                              val macro F1 0.4785
+mfcc              svm     {'C': 10.0, 'gamma': 'scale'}                           val macro F1 0.4971
+mfcc              svm     {'C': 10.0, 'gamma': 0.003}                             val macro F1 0.5184
+mfcc              svm     {'C': 100.0, 'gamma': 'scale'}                          val macro F1 0.4655
+mfcc              svm     {'C': 100.0, 'gamma': 0.003}                            val macro F1 0.5127
+mfcc              rf      {'n_estimators': 300, 'max_depth': None, 'min_samples_leaf': 1} val macro F1 0.4671
+mfcc              rf      {'n_estimators': 300, 'max_depth': None, 'min_samples_leaf': 3} val macro F1 0.4693
+mfcc              rf      {'n_estimators': 300, 'max_depth': 20, 'min_samples_leaf': 1} val macro F1 0.4565
+mfcc              rf      {'n_estimators': 300, 'max_depth': 20, 'min_samples_leaf': 3} val macro F1 0.4753
+mfcc_delta        dummy   {}                                                      val macro F1 0.0486
+mfcc_delta        logreg  {'C': 0.01}                                             val macro F1 0.5139
+mfcc_delta        logreg  {'C': 0.1}                                              val macro F1 0.5311
+mfcc_delta        logreg  {'C': 1.0}                                              val macro F1 0.5345
+mfcc_delta        logreg  {'C': 10.0}                                             val macro F1 0.5364
+mfcc_delta        svm     {'C': 1.0, 'gamma': 'scale'}                            val macro F1 0.5174
+mfcc_delta        svm     {'C': 1.0, 'gamma': 0.003}                              val macro F1 0.5155
+mfcc_delta        svm     {'C': 10.0, 'gamma': 'scale'}                           val macro F1 0.5016
+mfcc_delta        svm     {'C': 10.0, 'gamma': 0.003}                             val macro F1 0.5308
+mfcc_delta        svm     {'C': 100.0, 'gamma': 'scale'}                          val macro F1 0.4985
+mfcc_delta        svm     {'C': 100.0, 'gamma': 0.003}                            val macro F1 0.4806
+mfcc_delta        rf      {'n_estimators': 300, 'max_depth': None, 'min_samples_leaf': 1} val macro F1 0.4715
+mfcc_delta        rf      {'n_estimators': 300, 'max_depth': None, 'min_samples_leaf': 3} val macro F1 0.4829
+mfcc_delta        rf      {'n_estimators': 300, 'max_depth': 20, 'min_samples_leaf': 1} val macro F1 0.4828
+mfcc_delta        rf      {'n_estimators': 300, 'max_depth': 20, 'min_samples_leaf': 3} val macro F1 0.4785
+mfcc_spec_energy  dummy   {}                                                      val macro F1 0.0486
+mfcc_spec_energy  logreg  {'C': 0.01}                                             val macro F1 0.5481
+mfcc_spec_energy  logreg  {'C': 0.1}                                              val macro F1 0.5621
+mfcc_spec_energy  logreg  {'C': 1.0}                                              val macro F1 0.5714
+mfcc_spec_energy  logreg  {'C': 10.0}                                             val macro F1 0.5649
+mfcc_spec_energy  svm     {'C': 1.0, 'gamma': 'scale'}                            val macro F1 0.5457
+mfcc_spec_energy  svm     {'C': 1.0, 'gamma': 0.003}                              val macro F1 0.5379
+mfcc_spec_energy  svm     {'C': 10.0, 'gamma': 'scale'}                           val macro F1 0.5385
+mfcc_spec_energy  svm     {'C': 10.0, 'gamma': 0.003}                             val macro F1 0.5531
+mfcc_spec_energy  svm     {'C': 100.0, 'gamma': 'scale'}                          val macro F1 0.5314
+mfcc_spec_energy  svm     {'C': 100.0, 'gamma': 0.003}                            val macro F1 0.5342
+mfcc_spec_energy  rf      {'n_estimators': 300, 'max_depth': None, 'min_samples_leaf': 1} val macro F1 0.5005
+mfcc_spec_energy  rf      {'n_estimators': 300, 'max_depth': None, 'min_samples_leaf': 3} val macro F1 0.4998
+mfcc_spec_energy  rf      {'n_estimators': 300, 'max_depth': 20, 'min_samples_leaf': 1} val macro F1 0.4923
+mfcc_spec_energy  rf      {'n_estimators': 300, 'max_depth': 20, 'min_samples_leaf': 3} val macro F1 0.4893
+selected classical: logreg / mfcc_spec_energy {'C': 1.0} val macro F1 0.5714

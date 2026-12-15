@@ -19,3 +19,5 @@ build/
 .DS_Store
 experiments/**/*.log
 experiments/smoke/
+.karen_progress.md
+experiments/v0.3/cache/
